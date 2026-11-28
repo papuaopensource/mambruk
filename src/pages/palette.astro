@@ -85,7 +85,9 @@ const SCALES = [
           ></span>
           <span class="text-xs">
             <span class="block font-semibold">{color.name}</span>
-            <span class="block font-mono text-neutral-500">{color.hex}</span>
+            <span class="block font-mono text-neutral-500" data-label
+              >{color.hex}</span
+            >
           </span>
         </button>)}
       </div>
@@ -119,8 +121,16 @@ const SCALES = [
   for (const button of document.querySelectorAll<HTMLButtonElement>(
     'button[data-hex]'
   )) {
-    button.addEventListener('click', () => {
-      navigator.clipboard.writeText(button.dataset.hex ?? '').catch(() => {})
+    const label = button.querySelector<HTMLElement>('[data-label]')!
+    const hex = button.dataset.hex ?? ''
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(hex)
+        label.textContent = 'Tersalin'
+      } catch {
+        label.textContent = 'Gagal'
+      }
+      setTimeout(() => (label.textContent = hex), 2000)
     })
   }
 </script>
