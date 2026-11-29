@@ -1,0 +1,77 @@
+---
+import AuthPage from '@/layouts/AuthPage.astro'
+import { getUser } from '@/utils/auth'
+import { NAME_MAX } from '@/utils/emailLogin.js'
+
+export const prerender = false
+
+const user = await getUser(Astro)
+if (user) return Astro.redirect('/dashboard', 302)
+
+const sent = Astro.url.searchParams.has('sent')
+---
+
+<AuthPage
+  title="Get started - Mambruk"
+  heading={sent ? 'Check your email' : 'Create your account'}
+  intro={
+    sent
+      ? 'We sent an email to that address. Open the link in it to finish.'
+      : 'Pick your own short links and make a bio page under your handle. Free, with no password.'
+  }
+>
+  {sent ? (
+    <a class="btn btn-secondary h-10 w-full" href="/signup"
+      >Use another email</a
+    >
+  ) : (
+    <form method="POST" action="/api/auth/email" class="text-left">
+      <input type="hidden" name="intent" value="signup" />
+      <label class="block">
+        <span class="field-label">Name</span>
+        <input
+          name="name"
+          required
+          maxlength={NAME_MAX}
+          autocomplete="name"
+          placeholder="Your name or your community"
+          class="field"
+        />
+      </label>
+      <label class="mt-4 block">
+        <span class="field-label">Email</span>
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="field"
+        />
+      </label>
+      <button class="btn btn-primary mt-4 h-10 w-full">Create account</button>
+      <p class="mt-4 text-xs text-pretty text-neutral-400">
+        By creating an account, you agree to the
+        <a
+          class="underline underline-offset-2 hover:text-neutral-700"
+          href="/terms"
+          >Terms of Service</a
+        >. We keep your name and email address, as the
+        <a
+          class="underline underline-offset-2 hover:text-neutral-700"
+          href="/privacy"
+          >Privacy Policy</a
+        >
+        explains.
+      </p>
+    </form>
+  )}
+  <Fragment slot="footer">
+    Already have an account?
+    <a
+      class="font-medium text-neutral-900 underline underline-offset-4"
+      href="/login"
+      >Sign in</a
+    >
+  </Fragment>
+</AuthPage>

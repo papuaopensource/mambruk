@@ -2,7 +2,7 @@
 
 const encoder = new TextEncoder()
 
-function base64url(bytes) {
+export function base64url(bytes) {
   let binary = ''
   for (const b of new Uint8Array(bytes)) binary += String.fromCharCode(b)
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')

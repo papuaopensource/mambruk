@@ -24,7 +24,7 @@ domain. Short links live at `mambr.uk/{code}`, bio pages at
 - Bio pages with sections, icons and descriptions per link
 - Themes and custom colors for bio pages
 - Aliases under a handle, such as `mambr.uk/@{handle}/{alias}`
-- Sign in with GitHub or Google
+- Sign in with a one-time link sent by email
 - Click counts per short link
 - Rate limiting and URL checks against nested shorteners and unsafe targets
 
@@ -35,7 +35,7 @@ domain. Short links live at `mambr.uk/{code}`, bio pages at
 - Cloudflare D1 (SQLite) database
 - Cloudflare KV for rate limiting
 - Tailwind CSS v4
-- OAuth with GitHub and Google
+- Resend for the sign-in emails
 - Wrangler for local development and deploys
 - pnpm as package manager
 

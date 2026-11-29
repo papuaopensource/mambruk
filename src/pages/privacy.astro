@@ -7,7 +7,7 @@ export const prerender = false
 <InfoPage
   title="Privacy Policy"
   intro="What data Mambruk keeps, what for, and how to delete it."
-  updated="November 23, 2026"
+  updated="November 29, 2026"
 >
   <div class="prose-page">
     <h2>In short</h2>
@@ -17,8 +17,8 @@ export const prerender = false
         are.
       </li>
       <li>
-        If you sign in with GitHub or Google, we keep the name, email and
-        profile photo from that account.
+        To make an account, you give us your name and email address. We keep the
+        email to know who you are when you sign in.
       </li>
       <li>
         Mambruk has no analytics or ad scripts, and does not record who opens a
@@ -36,10 +36,10 @@ export const prerender = false
     </p>
     <h3>Account</h3>
     <p>
-      When you sign in with GitHub or Google, we keep your account ID at that
-      service, your email address, your name and the address of your profile
-      photo. We use this to recognize your account and show your name in the
-      dashboard.
+      When you make an account, we keep your name and email address. The email
+      recognizes your account when you sign in, and the dashboard shows your
+      name. Accounts made with GitHub or Google before email sign-in also keep
+      the account ID at that service and the address of the profile photo.
     </p>
     <h3>Bio page</h3>
     <p>
@@ -48,31 +48,30 @@ export const prerender = false
       public on your bio page.
     </p>
     <h3>Cookies</h3>
-    <p>Mambruk uses two cookies, both for signing in:</p>
-    <ul>
-      <li>
-        <code>mambruk_session</code> marks that you are signed in. It lasts 30
-        days, or until you sign out.
-      </li>
-      <li>
-        <code>mambruk_oauth_state</code> is used while you sign in and lasts 10
-        minutes.
-      </li>
-    </ul>
-    <p>There are no ad or tracking cookies.</p>
+    <p>
+      Mambruk uses one cookie, <code>mambruk_session</code>, which marks that
+      you are signed in. It lasts 30 days, or until you sign out. There are no
+      ad or tracking cookies.
+    </p>
 
     <h2>Data kept for a short time</h2>
     <p>
+      Each sign-in link is stored as a hash together with your email address,
+      and for a new account the name you gave. It works once and expires after
+      15 minutes. Expired links are deleted the next time anyone asks for a
+      link.
+    </p>
+    <p>
       To limit requests, your IP address is used as a counter key in Cloudflare
       KV, together with the time of each request. This data deletes itself after
-      about a minute.
+      about a minute, or after 15 minutes for sign-in emails.
     </p>
 
     <h2>Other parties involved</h2>
     <ul>
       <li>
-        <strong>GitHub and Google</strong>, if you sign in with their accounts.
-        Their privacy policies apply to your account there.
+        <strong>Resend</strong>, which sends the sign-in emails. It receives
+        your email address and the email it delivers to you.
       </li>
       <li>
         <strong>Cloudflare</strong>, where Mambruk runs and its data is stored.

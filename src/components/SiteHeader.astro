@@ -10,9 +10,14 @@ export interface Props {
 // undefined means the page did not look the user up, so look here.
 const user =
   Astro.props.user === undefined ? await getUser(Astro) : Astro.props.user
-const account = user
-  ? { label: 'Dashboard', href: '/dashboard' }
-  : { label: 'Sign in', href: '/login' }
+const actions = (
+  user
+    ? [{ label: 'Dashboard', href: '/dashboard', style: 'btn-primary' }]
+    : [
+        { label: 'Sign in', href: '/login', style: 'btn-ghost' },
+        { label: 'Get started', href: '/signup', style: 'btn-primary' },
+      ]
+).filter((action) => action.href !== Astro.url.pathname)
 ---
 
 <header
@@ -30,12 +35,12 @@ const account = user
     </a>
     <div class="flex items-center gap-2">
       <slot>
-        {Astro.url.pathname !== account.href && <a
-          class="btn btn-primary"
-          href={account.href}
+        {actions.map((action) => <a
+          class:list={['btn', action.style]}
+          href={action.href}
         >
-          {account.label}
-        </a>}
+          {action.label}
+        </a>)}
       </slot>
     </div>
   </div>

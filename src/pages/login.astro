@@ -1,66 +1,51 @@
 ---
-import Layout from '@/layouts/Layout.astro'
-import SiteHeader from '@/components/SiteHeader.astro'
-import SiteFooter from '@/components/SiteFooter.astro'
-import Logo from '@/components/Logo.astro'
-import { getUser, PROVIDERS } from '@/utils/auth'
+import AuthPage from '@/layouts/AuthPage.astro'
+import { getUser } from '@/utils/auth'
 
 export const prerender = false
 
 const user = await getUser(Astro)
 if (user) return Astro.redirect('/dashboard', 302)
 
-// Codes the OAuth routes put in ?error=. Anything else shows nothing.
-const ERRORS: Record<string, string> = {
-  auth_unavailable: 'Signing in with this service is not available right now.',
-  state_mismatch: 'Your sign-in session expired. Try signing in again.',
-  token_exchange: 'Signing in did not finish. Try again.',
-  no_verified_email:
-    'Your account has no verified email yet. Verify one first, then try again.',
-}
-const error = ERRORS[Astro.url.searchParams.get('error') ?? '']
-const providers = Object.entries(PROVIDERS)
+const sent = Astro.url.searchParams.has('sent')
 ---
 
-<Layout title="Sign in - Mambruk">
-  <SiteHeader user={null} />
-
-  <main class="flex-1 bg-neutral-50">
-    <div class="mx-auto max-w-sm px-4 py-16 sm:py-24">
-      <div class="card p-8 text-center">
-        <Logo class="mx-auto size-12" />
-        <h1 class="mt-5 text-xl font-semibold tracking-tight">
-          Sign in to Mambruk
-        </h1>
-        <p class="mt-1.5 text-sm text-pretty text-neutral-500">
-          Sign in to make a bio page and aliases under your handle.
-        </p>
-        {error && <p
-          class="mt-5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-left text-sm text-red-700"
-          role="alert"
-        >
-          {error}
-        </p>}
-        <div class="mt-7 flex flex-col gap-2.5">
-          {providers.map(([key, provider]) => <a
-            class="btn btn-secondary h-10 w-full"
-            href={`/api/auth/${key}`}
-          >
-            Continue with {provider.label}
-          </a>)}
-        </div>
-        <p class="mt-6 text-xs text-pretty text-neutral-400">
-          We keep the name, email and profile photo from your account. More in
-          the
-          <a
-            class="underline underline-offset-2 hover:text-neutral-700"
-            href="/privacy"
-            >Privacy Policy</a
-          >.
-        </p>
-      </div>
-    </div>
-  </main>
-
-  <SiteFooter />
-</Layout>
+<AuthPage
+  title="Sign in - Mambruk"
+  heading={sent ? 'Check your email' : 'Sign in to Mambruk'}
+  intro={
+    sent
+      ? 'We sent an email to that address. Open the link in it to continue.'
+      : 'Enter the email you signed up with, and we send you a link to sign in. There is no password.'
+  }
+>
+  {sent ? (
+    <a class="btn btn-secondary h-10 w-full" href="/login">Use another email</a>
+  ) : (
+    <form method="POST" action="/api/auth/email" class="text-left">
+      <input type="hidden" name="intent" value="signin" />
+      <label class="block">
+        <span class="field-label">Email</span>
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="field"
+        />
+      </label>
+      <button class="btn btn-primary mt-4 h-10 w-full">
+        Email me a sign-in link
+      </button>
+    </form>
+  )}
+  <Fragment slot="footer">
+    New to Mambruk?
+    <a
+      class="font-medium text-neutral-900 underline underline-offset-4"
+      href="/signup"
+      >Get started</a
+    >
+  </Fragment>
+</AuthPage>

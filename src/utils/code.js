@@ -24,6 +24,7 @@ const RESERVED = new Set([
   'admin',
   'login',
   'logout',
+  'signup',
   'auth',
   'about',
   'contact',
