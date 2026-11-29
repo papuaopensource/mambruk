@@ -1,3 +1,5 @@
+<p align="center"><img src="public/assets/logo.png" alt="Mambruk" width="160"></p>
+
 # Mambruk
 
 [![CI](https://github.com/papuaopensource/mambruk/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/papuaopensource/mambruk/actions/workflows/ci.yml)
