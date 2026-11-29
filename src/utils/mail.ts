@@ -1,6 +1,7 @@
 // Sign-in and sign-up emails through the Resend API.
 import { env as workerEnv } from 'cloudflare:workers'
 import { TOKEN_MINUTES } from './emailLogin.js'
+import { mailHtml } from './mailHtml.js'
 
 // An unset secret is undefined at runtime, whatever wrangler types says.
 const env = workerEnv as unknown as Record<string, string | undefined>
@@ -64,7 +65,7 @@ export async function sendMail(to: string, mail: Mail, link: string) {
       to,
       subject: mail.subject,
       text: `${mail.intro}\n\n${link}\n\n${mail.outro}`,
-      html: `<p>${mail.intro}</p><p><a href="${link}">${mail.action}</a></p><p>${mail.outro}</p>`,
+      html: mailHtml(mail, link),
     }),
   }).catch(() => null)
 
