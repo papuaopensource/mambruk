@@ -14,6 +14,7 @@
 /about, /contact,    text pages on src/layouts/InfoPage.astro
 /help, /privacy,
 /terms
+/palette             site colors, noindex, not linked
 ```
 
 `@` keeps handles and root codes apart. Handles skip the reserved words in
