@@ -67,9 +67,10 @@ Pull requests go to `staging`, which deploys a preview for review. Merging
 
 ## Contributing
 
-Bug reports, feature ideas and pull requests are welcome. Open an
-[issue](https://github.com/papuaopensource/mambruk/issues) to start. Other ways
-to reach us are on the [Contact page](https://mambr.uk/contact).
+Bug reports, feature ideas and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) to get started and
+[SECURITY.md](SECURITY.md) to report a vulnerability. Other ways to reach us are
+on the [Contact page](https://mambr.uk/contact).
 
 ## License
 
