@@ -1,5 +1,5 @@
 ---
-// Mambruk mark. A placeholder until the real logo lands in public/assets.
+// Mambruk mark, the same image as the favicon.
 export interface Props {
   class?: string
 }
@@ -7,4 +7,10 @@ export interface Props {
 const { class: className = 'size-7' } = Astro.props
 ---
 
-<img src="/assets/logo.svg" alt="" width="32" height="32" class={className} />
+<img
+  src="/assets/favicon.png"
+  alt=""
+  width="32"
+  height="32"
+  class={className}
+/>
