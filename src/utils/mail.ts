@@ -6,7 +6,7 @@ import { TOKEN_MINUTES } from './emailLogin.js'
 const env = workerEnv as unknown as Record<string, string | undefined>
 
 // mambr.uk is the domain verified at Resend. EMAIL_FROM overrides it locally.
-const FROM = 'Mambruk <login@mambr.uk>'
+const FROM = 'Mambruk <no-reply@mambr.uk>'
 
 type Mail = { subject: string; intro: string; action: string; outro: string }
 
