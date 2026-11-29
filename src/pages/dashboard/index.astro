@@ -97,11 +97,11 @@ const initial = (user.name ?? user.email).charAt(0).toUpperCase()
     <form
       method="POST"
       action="/api/auth/logout"
-      data-confirm="Keluar dari Mambruk?"
-      data-confirm-text="Kamu perlu masuk lagi untuk mengatur halaman dan link-mu."
-      data-confirm-label="Keluar"
+      data-confirm="Sign out of Mambruk?"
+      data-confirm-text="You need to sign in again to manage your page and links."
+      data-confirm-label="Sign out"
     >
-      <button class="btn btn-ghost">Keluar</button>
+      <button class="btn btn-ghost">Sign out</button>
     </form>
   </SiteHeader>
 
@@ -112,8 +112,8 @@ const initial = (user.name ?? user.email).charAt(0).toUpperCase()
           <h1 class="text-2xl font-semibold tracking-tight">Dashboard</h1>
           <p class="mt-1 text-sm text-neutral-500">
             {page
-              ? 'Atur halaman bio, tombol, dan link pendekmu.'
-              : 'Pilih handle untuk mulai membuat halaman bio.'}
+              ? 'Manage your bio page, buttons and short links.'
+              : 'Pick a handle to start your bio page.'}
           </p>
         </div>
         {page && <a

@@ -6,50 +6,48 @@ export const prerender = false
 ---
 
 <InfoPage
-  title="Tentang Mambruk"
-  intro="Pemendek link dan halaman bio yang gratis dan open source."
+  title="About Mambruk"
+  intro="A free and open source link shortener and bio page."
 >
   <div class="prose-page">
-    <h2>Apa itu Mambruk</h2>
+    <h2>What Mambruk is</h2>
     <p>
-      Mambruk punya dua fungsi. Yang pertama, memendekkan link panjang. Kamu
-      cukup menempelkan link di beranda, tanpa perlu membuat akun. Kalau sudah
-      masuk, kamu juga bisa memilih link sendiri, misalnya
-      <code>{host}/acara-kita</code>.
+      Mambruk does two things. First, it shortens long links. Paste a link on
+      the home page, no account needed. Once you sign in, you can also pick your
+      own link, such as <code>{host}/our-event</code>.
     </p>
     <p>
-      Yang kedua, halaman bio di <code>{host}/@handle</code>. Di situ kamu bisa
-      mengumpulkan link ke situs, media sosial, atau proyekmu, lalu cukup
-      membagikan satu alamat. Pemilik halaman juga bisa membuat alias seperti
-      <code>/@handle/ig</code> dan melihat berapa kali setiap alias dibuka.
+      Second, it gives you a bio page at <code>{host}/@handle</code>. There you
+      can gather links to your site, social media or projects, and share a
+      single address. Page owners can also make aliases like
+      <code>/@handle/ig</code> and see how many times each alias was opened.
     </p>
 
-    <h2>Siapa yang membuat</h2>
+    <h2>Who makes it</h2>
     <p>
-      Mambruk dibuat dan dikelola oleh
-      <a href="https://papuaopensource.org">Papua Open Source</a>. Kodenya
-      terbuka di <a href="https://github.com/papuaopensource/mambruk">GitHub</a>
-      dengan lisensi MIT, jadi siapa pun bisa melihat cara kerjanya, melaporkan
-      bug, atau ikut memperbaikinya.
+      Mambruk is built and run by
+      <a href="https://papuaopensource.org">Papua Open Source</a>. The code is
+      open on <a href="https://github.com/papuaopensource/mambruk">GitHub</a>
+      under the MIT license, so anyone can see how it works, report bugs or help
+      fix them.
     </p>
 
-    <h2>Biaya</h2>
-    <p>Semua fiturnya gratis, dan tidak ada iklan.</p>
+    <h2>Cost</h2>
+    <p>Every feature is free, and there are no ads.</p>
 
-    <h2>Cara kerjanya</h2>
+    <h2>How it works</h2>
     <p>
-      Mambruk dibangun dengan Astro dan berjalan di Cloudflare Workers. Data
-      link dan halaman disimpan di Cloudflare D1, sedangkan pembatasan jumlah
-      permintaan memakai Cloudflare KV. Apa saja yang disimpan dijelaskan di
-      <a href="/privacy">Kebijakan Privasi</a>.
+      Mambruk is built with Astro and runs on Cloudflare Workers. Links and
+      pages are stored in Cloudflare D1, and rate limiting uses Cloudflare KV.
+      What gets stored is explained in the <a href="/privacy">Privacy Policy</a
+      >.
     </p>
 
-    <h2>Mau ikut membantu?</h2>
+    <h2>Want to help?</h2>
     <p>
-      Laporan bug, usulan fitur, dan pull request diterima di
+      Bug reports, feature ideas and pull requests are welcome on
       <a href="https://github.com/papuaopensource/mambruk/issues">GitHub</a>.
-      Cara lain untuk menghubungi kami ada di halaman
-      <a href="/contact">Kontak</a>.
+      Other ways to reach us are on the <a href="/contact">Contact</a> page.
     </p>
   </div>
 </InfoPage>
