@@ -1,4 +1,4 @@
-<p align="center"><img src="public/assets/logo.png" alt="Mambruk" width="160"></p>
+<p align="center"><img src="public/assets/mambruk.svg" alt="Mambruk" width="160"></p>
 
 # Mambruk
 
