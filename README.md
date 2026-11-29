@@ -1,3 +1,5 @@
+<p align="center"><img src="public/assets/mambruk.svg" alt="Mambruk" width="160"></p>
+
 # Mambruk
 
 [![CI](https://github.com/papuaopensource/mambruk/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/papuaopensource/mambruk/actions/workflows/ci.yml)
@@ -7,13 +9,16 @@
 
 > An open-source URL shortener and link-in-bio platform.
 
-Initiated by **Papua Open Source**. Live at [mambr.uk](https://mambr.uk).
+Built and run by [Papua Open Source](https://papuaopensource.org). Live at
+[mambr.uk](https://mambr.uk).
 
 ## About
 
 Mambruk puts short links and link-in-bio pages under one account and one
 domain. Short links live at `mambr.uk/{code}`, bio pages at
 `mambr.uk/@{handle}`.
+
+Every feature is free, and there are no ads.
 
 ## Features
 
@@ -59,6 +64,13 @@ pnpm build
 
 Pull requests go to `staging`, which deploys a preview for review. Merging
 `staging` into `master` deploys to production.
+
+## Contributing
+
+Bug reports, feature ideas and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) to get started and
+[SECURITY.md](SECURITY.md) to report a vulnerability. Other ways to reach us are
+on the [Contact page](https://mambr.uk/contact).
 
 ## License
 
