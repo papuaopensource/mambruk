@@ -33,9 +33,9 @@ const NEUTRAL = [
   ['950', '#0a0a0a'],
 ]
 const STATUS = [
-  ['Berhasil', '#00bc7d'],
-  ['Bahaya', '#e7000b'],
-  ['Latar bahaya', '#fef2f2'],
+  ['Success', '#00bc7d'],
+  ['Danger', '#e7000b'],
+  ['Danger background', '#fef2f2'],
 ]
 
 const swatch = ([name, hex]: string[]) => ({ name, hex })
@@ -47,7 +47,7 @@ const SCALES = [
     base: '600',
   },
   {
-    title: 'Netral',
+    title: 'Neutral',
     colors: NEUTRAL.map(swatch),
     base: '',
   },
@@ -59,12 +59,12 @@ const SCALES = [
 ]
 ---
 
-<Layout title="Palet - Mambruk" noindex>
+<Layout title="Palette - Mambruk" noindex>
   <SiteHeader />
 
   <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6">
-    <h1 class="text-3xl font-semibold tracking-tight">Palet</h1>
-    <p class="mt-2 text-neutral-600">Klik warna untuk salin kode hex.</p>
+    <h1 class="text-3xl font-semibold tracking-tight">Palette</h1>
+    <p class="mt-2 text-neutral-600">Click a color to copy its hex code.</p>
 
     {SCALES.map((scale) => <section class="mt-12">
       <h2 class="text-lg font-semibold tracking-tight">{scale.title}</h2>
@@ -73,7 +73,7 @@ const SCALES = [
           type="button"
           class="group grid cursor-pointer gap-2 text-left"
           data-hex={color.hex}
-          aria-label={`Salin ${color.hex}`}
+          aria-label={`Copy ${color.hex}`}
         >
           <span
             class:list={[
@@ -94,20 +94,20 @@ const SCALES = [
     </section>)}
 
     <section class="mt-12">
-      <h2 class="text-lg font-semibold tracking-tight">Dipakai di situs</h2>
+      <h2 class="text-lg font-semibold tracking-tight">Used on the site</h2>
       <div class="mt-4 grid gap-4 md:grid-cols-2">
         <div class="card grid content-start gap-3 p-6">
-          <span class="text-sm font-medium text-goura-600">Sekarang</span>
+          <span class="text-sm font-medium text-goura-600">Main buttons</span>
           <div class="flex flex-wrap gap-2">
-            <span class="btn btn-primary">Buat halaman bio</span>
-            <span class="btn btn-secondary">Lihat contoh</span>
+            <span class="btn btn-primary">Make a bio page</span>
+            <span class="btn btn-secondary">See an example</span>
           </div>
         </div>
         <div class="card grid content-start gap-3 p-6">
-          <span class="text-sm font-medium text-goura-600">Hapus</span>
+          <span class="text-sm font-medium text-goura-600">Delete</span>
           <div class="flex flex-wrap gap-2">
-            <span class="btn btn-danger">Hapus</span>
-            <span class="btn btn-secondary">Batal</span>
+            <span class="btn btn-danger">Delete</span>
+            <span class="btn btn-secondary">Cancel</span>
           </div>
         </div>
       </div>
@@ -126,9 +126,9 @@ const SCALES = [
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(hex)
-        label.textContent = 'Tersalin'
+        label.textContent = 'Copied'
       } catch {
-        label.textContent = 'Gagal'
+        label.textContent = 'Failed'
       }
       setTimeout(() => (label.textContent = hex), 2000)
     })
