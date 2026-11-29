@@ -4,7 +4,7 @@ import {
   credentials,
   isProvider,
   setStateCookie,
-} from '../../../utils/auth'
+} from '@/utils/auth'
 
 export const GET: APIRoute = async (context) => {
   const provider = context.params.provider

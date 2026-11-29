@@ -1,8 +1,8 @@
 ---
 // Claim or edit the bio page, with a live preview of its colors.
-import UiIcon from '../UiIcon.astro'
-import { THEMES, TOKENS, resolveTheme } from '../../utils/theme.js'
-import { HOST as host } from '../../utils/site'
+import UiIcon from '@/components/UiIcon.astro'
+import { THEMES, TOKENS, resolveTheme } from '@/utils/theme.js'
+import { HOST as host } from '@/utils/site'
 
 export interface Props {
   page: {
@@ -212,7 +212,7 @@ const TOKEN_LABELS: Record<string, string> = {
 </div>
 
 <script>
-  import { THEMES, TOKENS } from '../../utils/theme.js'
+  import { THEMES, TOKENS } from '@/utils/theme.js'
 
   const form = document.getElementById('pageForm') as HTMLFormElement | null
   const frame = document.getElementById('preview') as HTMLIFrameElement | null

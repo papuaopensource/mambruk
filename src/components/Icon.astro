@@ -5,7 +5,7 @@ export interface Props {
   class?: string
 }
 
-import { ICONS } from '../utils/icons.js'
+import { ICONS } from '@/utils/icons.js'
 
 const { name, class: className = 'size-5' } = Astro.props
 const icon = ICONS[name ?? ''] ?? ICONS.link

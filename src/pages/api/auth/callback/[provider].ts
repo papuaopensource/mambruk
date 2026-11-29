@@ -8,7 +8,7 @@ import {
   readStateCookie,
   upsertUser,
   type Provider,
-} from '../../../../utils/auth'
+} from '@/utils/auth'
 
 type Profile = {
   providerId: string

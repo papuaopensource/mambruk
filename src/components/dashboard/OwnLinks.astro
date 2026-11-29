@@ -1,7 +1,7 @@
 ---
 // Root links the user made while signed in, custom codes included.
 import LinkRow from './LinkRow.astro'
-import { HOST as host } from '../../utils/site'
+import { HOST as host } from '@/utils/site'
 
 export interface Props {
   links: { code: string; url: string; clicks: number }[]
