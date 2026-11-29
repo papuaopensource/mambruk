@@ -26,26 +26,31 @@ src/pages/
   r/[code].astro             legacy /r/{code}, same handler
   @[handle].astro            bio page from D1
   @[handle]/[alias].astro    /@handle/alias, a short link under a handle
-  login.astro                sign in with GitHub or Google
+  login.astro                sign in, asks for an email address
+  login/verify.astro         landing page of the emailed sign-in link
+  signup.astro               get started, asks for a name and an email
   dashboard/index.astro      dashboard, needs a session
   app.ts                     legacy /app, 301 to /dashboard
   api/shorten.ts             anonymous shortening
   api/links.ts               add, update and delete aliases under a handle
   api/pages.ts               claim and edit a bio page
   api/page-links.ts          links on a bio page
-  api/auth/                  OAuth start, callback, logout
+  api/auth/                  send the sign-in email, spend its token, logout
 src/utils/
   redirect.ts                shared redirect logic
   code.js                    code shape and generation
   session.js                 HMAC-signed session cookie
-  auth.ts                    OAuth providers, user lookup
+  auth.ts                    sign-in tokens, sessions, user lookup
+  emailLogin.js              email, name and token shapes, token hash
+  mail.ts                    sign-in emails through Resend
   theme.js                   bio page themes and colors
   icons.js                   named icon map
   urlValidator.ts            target URL checks
   rateLimiter.ts             sliding window over KV
   site.ts                    public address, from `site` in astro.config.mjs
 src/styles/global.css        Tailwind entry and theme
-src/components/, src/layouts/  InfoPage.astro wraps the text pages
+src/components/, src/layouts/  InfoPage.astro wraps the text pages, AuthPage.astro
+                             the sign-in, get started and verify pages
 public/assets/               logo, favicons
 schema.sql                   shape of a fresh database
 migrations/                  one-offs for existing databases
@@ -59,10 +64,8 @@ Worker secrets (`wrangler secret put`).
 
 ```
 AUTH_SECRET            signs the session cookie, 32+ characters
-GITHUB_CLIENT_ID       GitHub OAuth
-GITHUB_CLIENT_SECRET
-GOOGLE_CLIENT_ID       Google OAuth, Web client
-GOOGLE_CLIENT_SECRET
+RESEND_API_KEY         sends the sign-in emails
+EMAIL_FROM             optional sender, Mambruk <no-reply@mambr.uk> when empty
 ```
 
 ## Development Commands
@@ -89,5 +92,5 @@ Run `pnpm types` again after `wrangler.toml` or `.env.example` gains a binding
 or a variable.
 
 `.env` is read once at startup. Restart `pnpm dev` after editing it, or sessions
-fail as if the cookie were bad. Open `localhost`, not `127.0.0.1`: the OAuth
-redirect follows the origin.
+fail as if the cookie were bad. Open `localhost`, not `127.0.0.1`: the sign-in
+link follows the origin it was asked for on.

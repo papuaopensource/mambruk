@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { destroySession } from '../../../utils/auth'
+import { destroySession } from '@/utils/auth'
 
 export const POST: APIRoute = async (context) => {
   const cookie = await destroySession(context)

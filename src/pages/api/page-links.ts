@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro'
 import { env } from 'cloudflare:workers'
-import { getUser } from '../../utils/auth'
-import { URLValidator } from '../../utils/urlValidator'
-import { ICON_NAMES } from '../../utils/icons.js'
+import { getUser } from '@/utils/auth'
+import { URLValidator } from '@/utils/urlValidator'
+import { ICON_NAMES } from '@/utils/icons.js'
 
 // Bio page link editor. The handle comes from the session, not the form.
 export const POST: APIRoute = async (context) => {

@@ -1,0 +1,33 @@
+---
+// Landing page of the emailed link. Opening it spends nothing, so a mail
+// scanner that follows the link leaves the token for the button's POST.
+import AuthPage from '@/layouts/AuthPage.astro'
+import { isToken } from '@/utils/emailLogin.js'
+
+export const prerender = false
+
+const token = Astro.url.searchParams.get('token')
+const valid = isToken(token)
+---
+
+<AuthPage
+  title="Continue - Mambruk"
+  heading={valid ? 'Continue to Mambruk' : 'This link does not work'}
+  intro={
+    valid
+      ? 'Press the button to finish on this device.'
+      : 'The address looks cut off. Ask for a new link and open it from the email.'
+  }
+  noindex
+>
+  {valid ? (
+    <form method="POST" action="/api/auth/verify">
+      <input type="hidden" name="token" value={token} />
+      <button class="btn btn-primary h-10 w-full">Continue</button>
+    </form>
+  ) : (
+    <a class="btn btn-secondary h-10 w-full" href="/login"
+      >Ask for a new link</a
+    >
+  )}
+</AuthPage>

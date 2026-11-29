@@ -16,6 +16,8 @@ CREATE INDEX IF NOT EXISTS idx_links_code ON links(handle, code);
 CREATE INDEX IF NOT EXISTS idx_links_created_at ON links(created_at);
 CREATE INDEX IF NOT EXISTS idx_links_user ON links(user_id);
 
+-- provider and provider_id are from the OAuth days. Email accounts store
+-- 'email' and the address.
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
   email TEXT NOT NULL,
@@ -34,6 +36,17 @@ CREATE TABLE IF NOT EXISTS sessions (
   expires_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+
+-- Sign-in links. token_hash is the SHA-256 of the token in the emailed link,
+-- name is from the sign-up form for an account the link creates.
+CREATE TABLE IF NOT EXISTS login_tokens (
+  token_hash TEXT PRIMARY KEY,
+  email TEXT NOT NULL,
+  name TEXT,
+  expires_at INTEGER NOT NULL,
+  used_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_login_tokens_email ON login_tokens(email);
 
 CREATE TABLE IF NOT EXISTS pages (
   handle TEXT PRIMARY KEY,

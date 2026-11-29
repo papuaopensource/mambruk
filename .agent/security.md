@@ -11,10 +11,19 @@
   session.
 - Do not send the user's email address to external services.
 
-## OAuth
+## Email sign-in
 
-- The `state` parameter is checked on every callback.
-- Add a redirect URI per origin at the provider; do not replace the localhost one.
+- A sign-in token is 32 random bytes. D1 keeps its SHA-256, never the token.
+- Opening the link spends nothing. The button's POST spends it in one `UPDATE`,
+  so a mail scanner cannot use it up and a double click cannot sign in twice.
+- Astro's origin check rejects cross-site form posts, so a stranger's link
+  cannot be posted from another site to sign someone into the stranger's
+  account. Keep `security.checkOrigin` on.
+- The sign-in and get started forms answer the same for every valid address,
+  so they do not show who has an account. The email says which case it was.
+- Sending is limited per IP, and to three live links per address.
+- Never log a sign-in link or the body of a Resend error, which can echo the
+  address.
 
 ## Input
 
