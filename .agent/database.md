@@ -2,13 +2,14 @@
 
 D1 database `mambruk-db`, binding `DB`.
 
-| Table        | Holds                                                                      |
-| ------------ | -------------------------------------------------------------------------- |
-| `links`      | short links; `handle` is empty for root codes, unique per `(handle, code)` |
-| `users`      | one row per OAuth identity                                                 |
-| `sessions`   | session id, user, expiry                                                   |
-| `pages`      | bio pages; `user_id` owns the handle                                       |
-| `page_links` | ordered links on a bio page, grouped by `section`                          |
+| Table          | Holds                                                                      |
+| -------------- | -------------------------------------------------------------------------- |
+| `links`        | short links; `handle` is empty for root codes, unique per `(handle, code)` |
+| `users`        | one row per account, found by email; `provider` is `email` for new ones    |
+| `sessions`     | session id, user, expiry                                                   |
+| `login_tokens` | SHA-256 of each sign-in link's token, its email, name, expiry and use      |
+| `pages`        | bio pages; `user_id` owns the handle                                       |
+| `page_links`   | ordered links on a bio page, grouped by `section`                          |
 
 `links.user_id` owns the root links a user made while signed in. Anonymous links
 keep NULL.

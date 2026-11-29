@@ -1,10 +1,12 @@
 import type { APIContext } from 'astro'
 import { env as workerEnv } from 'cloudflare:workers'
 import { seal, unseal, readCookie } from './session.js'
+import { TOKEN_MINUTES, hashToken, newToken } from './emailLogin.js'
 
 export const SESSION_COOKIE = 'mambruk_session'
-const STATE_COOKIE = 'mambruk_oauth_state'
 const SESSION_DAYS = 30
+// Live sign-in links one address may hold at a time.
+const LINKS_PER_EMAIL = 3
 
 export type User = {
   id: string
@@ -19,27 +21,6 @@ type Env = Record<string, string | undefined> & { DB?: D1Database }
 // An unset secret is undefined at runtime, whatever wrangler types says.
 const env = workerEnv as unknown as Env
 
-export const PROVIDERS = {
-  github: {
-    label: 'GitHub',
-    authorize: 'https://github.com/login/oauth/authorize',
-    token: 'https://github.com/login/oauth/access_token',
-    scope: 'read:user user:email',
-  },
-  google: {
-    label: 'Google',
-    authorize: 'https://accounts.google.com/o/oauth2/v2/auth',
-    token: 'https://oauth2.googleapis.com/token',
-    scope: 'openid email profile',
-  },
-} as const
-
-export type Provider = keyof typeof PROVIDERS
-
-export function isProvider(value: unknown): value is Provider {
-  return typeof value === 'string' && value in PROVIDERS
-}
-
 // No default secret. A guessable one is the same as no login.
 function secret(): string {
   const value = env.AUTH_SECRET
@@ -47,12 +28,6 @@ function secret(): string {
     throw new Error('AUTH_SECRET is not set (32 characters minimum)')
   }
   return value
-}
-
-export function credentials(provider: Provider) {
-  const id = env[`${provider.toUpperCase()}_CLIENT_ID`]
-  const secretValue = env[`${provider.toUpperCase()}_CLIENT_SECRET`]
-  return id && secretValue ? { id, secret: secretValue } : null
 }
 
 function cookie(name: string, value: string, maxAge: number, url: URL) {
@@ -68,17 +43,90 @@ function cookie(name: string, value: string, maxAge: number, url: URL) {
   return parts.join('; ')
 }
 
-export async function setStateCookie(context: APIContext, state: string) {
-  return cookie(STATE_COOKIE, await seal(state, secret()), 600, context.url)
+// createLoginToken stores a new sign-in token for the address and returns it,
+// or null when the address already holds LINKS_PER_EMAIL live links. name is
+// for an account the link creates.
+export async function createLoginToken(
+  db: D1Database,
+  email: string,
+  name: string | null
+) {
+  const now = Date.now()
+  await db
+    .prepare('DELETE FROM login_tokens WHERE expires_at < ?')
+    .bind(now)
+    .run()
+
+  const live = await db
+    .prepare('SELECT COUNT(*) AS count FROM login_tokens WHERE email = ?')
+    .bind(email)
+    .first<{ count: number }>()
+  if ((live?.count ?? 0) >= LINKS_PER_EMAIL) return null
+
+  const token = newToken()
+  await db
+    .prepare(
+      `INSERT INTO login_tokens (token_hash, email, name, expires_at)
+       VALUES (?, ?, ?, ?)`
+    )
+    .bind(await hashToken(token), email, name, now + TOKEN_MINUTES * 60 * 1000)
+    .run()
+  return token
 }
 
-export async function readStateCookie(context: APIContext) {
-  const raw = readCookie(context.request.headers.get('cookie'), STATE_COOKIE)
-  return raw ? await unseal(raw, secret()) : null
+// dropLoginToken removes a token whose email never went out, so it does not
+// count against the address.
+export async function dropLoginToken(db: D1Database, token: string) {
+  await db
+    .prepare('DELETE FROM login_tokens WHERE token_hash = ?')
+    .bind(await hashToken(token))
+    .run()
 }
 
-export function clearCookie(name: string, url: URL) {
-  return cookie(name, '', 0, url)
+// spendLoginToken marks an unused, unexpired token as used and returns its
+// email and name. One UPDATE, so two clicks on the same link cannot both sign
+// in.
+export async function spendLoginToken(db: D1Database, token: string) {
+  const now = Date.now()
+  return db
+    .prepare(
+      `UPDATE login_tokens SET used_at = ?
+       WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?
+       RETURNING email, name`
+    )
+    .bind(now, await hashToken(token), now)
+    .first<{ email: string; name: string | null }>()
+}
+
+// findUserId returns the account id for the address. Accounts from the OAuth
+// days match by email too, the oldest first.
+export async function findUserId(db: D1Database, email: string) {
+  const row = await db
+    .prepare(
+      'SELECT id FROM users WHERE lower(email) = ? ORDER BY created_at LIMIT 1'
+    )
+    .bind(email)
+    .first<{ id: string }>()
+  return row?.id ?? null
+}
+
+export async function findOrCreateUser(
+  db: D1Database,
+  email: string,
+  name: string | null
+) {
+  const existing = await findUserId(db, email)
+  if (existing) return existing
+
+  const id = crypto.randomUUID()
+  await db
+    .prepare(
+      `INSERT INTO users (id, email, name, provider, provider_id)
+       VALUES (?, ?, ?, 'email', ?)`
+    )
+    .bind(id, email, name, email)
+    .run()
+  return id
 }
 
 export async function createSession(context: APIContext, userId: string) {
@@ -147,48 +195,5 @@ export async function destroySession(context: APIContext) {
         await db.prepare('DELETE FROM sessions WHERE id = ?').bind(id).run()
     } catch {}
   }
-  return clearCookie(SESSION_COOKIE, context.url)
-}
-
-export async function upsertUser(
-  db: D1Database,
-  profile: {
-    provider: Provider
-    providerId: string
-    email: string
-    name: string | null
-    avatarUrl: string | null
-  }
-) {
-  const existing = await db
-    .prepare('SELECT id FROM users WHERE provider = ? AND provider_id = ?')
-    .bind(profile.provider, profile.providerId)
-    .first<{ id: string }>()
-
-  if (existing) {
-    await db
-      .prepare(
-        'UPDATE users SET email = ?, name = ?, avatar_url = ? WHERE id = ?'
-      )
-      .bind(profile.email, profile.name, profile.avatarUrl, existing.id)
-      .run()
-    return existing.id
-  }
-
-  const id = crypto.randomUUID()
-  await db
-    .prepare(
-      `INSERT INTO users (id, email, name, avatar_url, provider, provider_id)
-       VALUES (?, ?, ?, ?, ?, ?)`
-    )
-    .bind(
-      id,
-      profile.email,
-      profile.name,
-      profile.avatarUrl,
-      profile.provider,
-      profile.providerId
-    )
-    .run()
-  return id
+  return cookie(SESSION_COOKIE, '', 0, context.url)
 }

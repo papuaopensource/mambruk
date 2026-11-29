@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro'
 import { env } from 'cloudflare:workers'
-import { getUser } from '../../utils/auth'
-import { isAlias } from '../../utils/code.js'
-import { URLValidator } from '../../utils/urlValidator'
+import { getUser } from '@/utils/auth'
+import { isAlias } from '@/utils/code.js'
+import { URLValidator } from '@/utils/urlValidator'
 
 // Aliases under the user's handle. The handle comes from the session, not the
 // form, and every write filters on it.

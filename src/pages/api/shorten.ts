@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro'
 import { env } from 'cloudflare:workers'
-import { URLValidator } from '../../utils/urlValidator'
-import { RATE_LIMITS, getClientIP } from '../../utils/rateLimiter'
-import { generateCode, isCode, isCustomCode } from '../../utils/code.js'
-import { getUser } from '../../utils/auth'
+import { URLValidator } from '@/utils/urlValidator'
+import { RATE_LIMITS, getClientIP } from '@/utils/rateLimiter'
+import { generateCode, isCode, isCustomCode } from '@/utils/code.js'
+import { getUser } from '@/utils/auth'
 
 const json = (body: unknown, status: number) =>
   new Response(JSON.stringify(body), {

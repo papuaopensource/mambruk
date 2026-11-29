@@ -9,6 +9,8 @@
 /@{handle}/{alias}   short link owned by a handle
 /api/*               JSON API
 /login               sign in, 302 to /dashboard when signed in
+/login/verify        landing page of the emailed sign-in link
+/signup              get started, 302 to /dashboard when signed in
 /dashboard           dashboard, 302 to /login without a session
 /app                 301 to /dashboard, kept so old links work
 /about, /contact,    text pages on src/layouts/InfoPage.astro
@@ -36,10 +38,11 @@
   and friends cost nothing.
 - Addresses shown on pages and in Open Graph tags come from `site` in
   `astro.config.mjs`, through `src/utils/site.ts`, so they read `mambr.uk` on
-  any origin. OAuth redirect URIs keep the request origin.
+  any origin. The emailed sign-in link keeps the request origin, so a link asked
+  for on a preview opens that preview.
 - Bindings and secrets come from `env` in `cloudflare:workers`. A missing
   binding degrades: no `DB` returns 503, no `RATE_LIMITER` lets the request
-  through.
+  through, no `RESEND_API_KEY` turns email sign-in off with a message.
 - No `[env.*]` blocks in `wrangler.toml`: environments do not inherit bindings.
 - One shared helper per job in `src/utils/`. Extend it before writing a second.
 - No auth or ORM library. Sessions are an HMAC-signed cookie holding an id; the
@@ -47,12 +50,20 @@
 
 ## Auth
 
-`/api/auth/{provider}` redirects to GitHub or Google. The callback exchanges the
-code, upserts `users`, writes a `sessions` row and sets an `HttpOnly; Secure;
-SameSite=Lax` cookie, then sends the user to `/dashboard`. A failure goes to
-`/login?error={code}`, and the login page words the known codes. The redirect
-URI is built from the request origin, so every origin needs its own entry at
-the provider.
+Sign-in is a one-time link sent by email, with no password and no OAuth.
+`/login` (email) and `/signup` (name and email) both post to `/api/auth/email`
+with an `intent`. Both answer "check your email" for every valid address, and
+the email differs instead, from `MAILS` in `mail.ts`: a sign-in for an address
+without an account gets a pointer to `/signup`, a sign-up for a known address
+gets a plain sign-in link. Otherwise the route stores the SHA-256 of a random
+token in `login_tokens` for 15 minutes, with the name for a new account, and
+sends `/login/verify?token=...` through Resend. The link is built from the
+request origin, so it works on any origin. Opening it only shows a button,
+since mail scanners follow links. The button posts to `/api/auth/verify`, which
+spends the token in one `UPDATE`, finds or creates the user by email, writes a
+`sessions` row and sets an `HttpOnly; Secure; SameSite=Lax` cookie, then sends
+the user to `/dashboard`. A failure goes back to the form with `?error={code}`,
+and `AuthPage.astro` words the known codes.
 
 Ownership lives in `pages.user_id`. Every write under a handle checks it.
 
