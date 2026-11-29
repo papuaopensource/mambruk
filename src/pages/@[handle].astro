@@ -74,14 +74,14 @@ const style = themeStyle(resolveTheme(page.theme, page.colors))
   >
     <div class="w-full max-w-md">
       <div
-        class="rounded-3xl border border-[var(--mb-fg)]/10 bg-[var(--mb-surface)] px-5 py-10 shadow-sm sm:px-8"
+        class="rounded-3xl border border-[var(--mb-fg)]/10 bg-[var(--mb-surface)] px-5 py-10 sm:px-8"
       >
         <div class="text-center">
           {page.avatar_url && (
             <img
               src={page.avatar_url}
-              alt={`Logo ${page.title}`}
-              class="mx-auto size-24 rounded-full object-cover shadow-sm ring-4 ring-[var(--mb-bg)]"
+              alt={`${page.title} logo`}
+              class="mx-auto size-24 rounded-full object-cover ring-4 ring-[var(--mb-bg)]"
             />
           )}
           <h1 class="mt-5 text-xl font-semibold tracking-tight">
@@ -132,7 +132,7 @@ const style = themeStyle(resolveTheme(page.theme, page.colors))
         href="/"
       >
         <Logo class="size-4" />
-        Dibuat dengan Mambruk
+        Made with Mambruk
       </a>
     </div>
   </main>

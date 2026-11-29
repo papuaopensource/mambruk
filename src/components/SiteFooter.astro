@@ -2,11 +2,11 @@
 import Icon from './Icon.astro'
 
 const LINKS = [
-  { label: 'Tentang', href: '/about' },
-  { label: 'Bantuan', href: '/help' },
-  { label: 'Kontak', href: '/contact' },
-  { label: 'Privasi', href: '/privacy' },
-  { label: 'Ketentuan', href: '/terms' },
+  { label: 'About', href: '/about' },
+  { label: 'Help', href: '/help' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'Terms', href: '/terms' },
 ]
 ---
 
@@ -26,18 +26,13 @@ const LINKS = [
         GitHub
       </a>
     </div>
-    <div
-      class="mt-6 flex flex-col gap-2 border-t border-neutral-100 pt-6 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>
-        &copy; 2026
-        <a
-          class="font-medium text-neutral-700 hover:text-neutral-900"
-          href="https://github.com/papuaopensource"
-          >Papua Open Source</a
-        >
-      </p>
-      <p>Short links and bio pages, free and open source.</p>
-    </div>
+    <p class="mt-6 border-t border-neutral-100 pt-6 text-sm text-neutral-500">
+      &copy; 2026
+      <a
+        class="font-medium text-neutral-700 hover:text-neutral-900"
+        href="https://papuaopensource.org/"
+        >Papua Open Source</a
+      >
+    </p>
   </div>
 </footer>

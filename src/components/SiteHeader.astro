@@ -12,7 +12,7 @@ const user =
   Astro.props.user === undefined ? await getUser(Astro) : Astro.props.user
 const account = user
   ? { label: 'Dashboard', href: '/dashboard' }
-  : { label: 'Masuk', href: '/login' }
+  : { label: 'Sign in', href: '/login' }
 ---
 
 <header
