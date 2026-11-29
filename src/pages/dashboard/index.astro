@@ -1,15 +1,15 @@
 ---
 import { env } from 'cloudflare:workers'
-import Layout from '../../layouts/Layout.astro'
-import SiteHeader from '../../components/SiteHeader.astro'
-import SiteFooter from '../../components/SiteFooter.astro'
-import UiIcon from '../../components/UiIcon.astro'
-import ConfirmDialog from '../../components/ConfirmDialog.astro'
-import PageSettings from '../../components/dashboard/PageSettings.astro'
-import PageLinks from '../../components/dashboard/PageLinks.astro'
-import ShortLinks from '../../components/dashboard/ShortLinks.astro'
-import OwnLinks from '../../components/dashboard/OwnLinks.astro'
-import { getUser } from '../../utils/auth'
+import Layout from '@/layouts/Layout.astro'
+import SiteHeader from '@/components/SiteHeader.astro'
+import SiteFooter from '@/components/SiteFooter.astro'
+import UiIcon from '@/components/UiIcon.astro'
+import ConfirmDialog from '@/components/ConfirmDialog.astro'
+import PageSettings from '@/components/dashboard/PageSettings.astro'
+import PageLinks from '@/components/dashboard/PageLinks.astro'
+import ShortLinks from '@/components/dashboard/ShortLinks.astro'
+import OwnLinks from '@/components/dashboard/OwnLinks.astro'
+import { getUser } from '@/utils/auth'
 
 export const prerender = false
 

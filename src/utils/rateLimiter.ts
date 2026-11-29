@@ -1,6 +1,8 @@
 // Sliding window rate limiter over KV.
 
 interface RateLimitConfig {
+  // Part of the KV key, so each limiter counts in its own bucket.
+  name: string
   windowMs: number
   maxRequests: number
 }
@@ -32,7 +34,7 @@ export class RateLimiter {
 
     const now = Date.now()
     const windowStart = now - this.config.windowMs
-    const key = `rate_limit:${identifier}`
+    const key = `rate_limit:${this.config.name}:${identifier}`
 
     try {
       const existingData = await kv.get(key, 'json')
@@ -76,13 +78,21 @@ export class RateLimiter {
 
 export const RATE_LIMITS = {
   URL_SHORTENING: new RateLimiter({
+    name: 'shorten',
     windowMs: 60 * 1000,
     maxRequests: 10,
   }),
 
   REDIRECTS: new RateLimiter({
+    name: 'redirect',
     windowMs: 60 * 1000,
     maxRequests: 100,
+  }),
+
+  SIGN_IN_EMAILS: new RateLimiter({
+    name: 'sign_in',
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 10,
   }),
 }
 

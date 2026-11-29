@@ -1,11 +1,11 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import SiteHeader from '../components/SiteHeader.astro'
-import SiteFooter from '../components/SiteFooter.astro'
-import Icon from '../components/Icon.astro'
-import UiIcon from '../components/UiIcon.astro'
-import { getUser } from '../utils/auth'
-import { HOST as host, SITE } from '../utils/site'
+import Layout from '@/layouts/Layout.astro'
+import SiteHeader from '@/components/SiteHeader.astro'
+import SiteFooter from '@/components/SiteFooter.astro'
+import Icon from '@/components/Icon.astro'
+import UiIcon from '@/components/UiIcon.astro'
+import { getUser } from '@/utils/auth'
+import { HOST as host, SITE } from '@/utils/site'
 
 export const prerender = false
 
@@ -157,7 +157,7 @@ const PREVIEW_LINKS = [
             >.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
-            <a class="btn btn-primary" href={user ? '/dashboard' : '/login'}>
+            <a class="btn btn-primary" href={user ? '/dashboard' : '/signup'}>
               {user ? 'Open dashboard' : 'Make a bio page'}
             </a>
             <a class="btn btn-secondary" href="/@papuaopensource">

@@ -25,6 +25,10 @@ sentence.
 - Prettier: no semicolons, single quotes, trailing commas (es5), 2 spaces, 80
   columns. `pnpm format` applies it, `pnpm format:check` checks it.
 - TypeScript strict. Plain `.js` with JSDoc where `node --test` imports it.
+- Imports across folders start from `@/`, which `tsconfig.json` maps to
+  `src/`, never `../`. Same-folder imports keep `./`. Plain `.js` in
+  `src/utils/` that `node --test` loads stays relative, since Node does not know
+  the alias.
 - Comments follow [code-conventions.md](code-conventions.md).
 
 ## Clean Code
@@ -44,11 +48,11 @@ sentence.
 ## SOLID, as Mambruk reads it
 
 - **Single responsibility.** One route file, one endpoint. One util, one job:
-  `code.js` shapes, `session.js` cookies, `auth.ts` providers and users,
+  `code.js` shapes, `session.js` cookies, `auth.ts` sign-in and users,
   `redirect.ts` redirects, `theme.js` themes.
-- **Open/closed.** A table, not a branch, where variants grow: `PROVIDERS` in
-  `auth.ts`, `THEMES` in `theme.js`, `ICONS` in `icons.js`. A new provider or
-  theme is a new entry.
+- **Open/closed.** A table, not a branch, where variants grow: `RATE_LIMITS`
+  in `rateLimiter.ts`, `THEMES` in `theme.js`, `ICONS` in `icons.js`. A new
+  limiter or theme is a new entry.
 - **Liskov substitution.** A stand-in owes the real contract. A fake D1 that
   never fails is not a stand-in for D1.
 - **Interface segregation.** Small helpers taking what they use, not the whole
@@ -73,6 +77,6 @@ only looks alike: DRY is about one piece of knowledge, not similar lines.
 
 ## Data in tables, not in branches
 
-Lists that grow, such as themes, icons, providers, reserved words and rate
-limits, live in one exported constant next to the code that reads it. Facts of a
+Lists that grow, such as themes, icons, reserved words and rate limits, live in
+one exported constant next to the code that reads it. Facts of a
 mechanism stay inline: HTTP statuses, cookie attributes, regex shapes.

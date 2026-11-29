@@ -1,6 +1,6 @@
 ---
-import InfoPage from '../layouts/InfoPage.astro'
-import { HOST as host } from '../utils/site'
+import InfoPage from '@/layouts/InfoPage.astro'
+import { HOST as host } from '@/utils/site'
 
 export const prerender = false
 ---
@@ -45,9 +45,9 @@ export const prerender = false
     <h2>How it works</h2>
     <p>
       Mambruk is built with Astro and runs on Cloudflare Workers. Links and
-      pages are stored in Cloudflare D1, and rate limiting uses Cloudflare KV.
-      What gets stored is explained in the <a href="/privacy">Privacy Policy</a
-      >.
+      pages are stored in Cloudflare D1, rate limiting uses Cloudflare KV, and
+      sign-in emails go out through Resend. What gets stored is explained in the
+      <a href="/privacy">Privacy Policy</a>.
     </p>
 
     <h2>Want to help?</h2>
