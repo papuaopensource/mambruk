@@ -65,7 +65,7 @@ Worker secrets (`wrangler secret put`).
 ```
 AUTH_SECRET            signs the session cookie, 32+ characters
 RESEND_API_KEY         sends the sign-in emails
-EMAIL_FROM             optional sender, Mambruk <login@mambr.uk> when empty
+EMAIL_FROM             optional sender, Mambruk <no-reply@mambr.uk> when empty
 ```
 
 ## Development Commands
