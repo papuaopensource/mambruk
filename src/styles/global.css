@@ -14,6 +14,20 @@
   --color-goura-700: #384a77;
   --color-goura-800: #313f62;
   --color-goura-900: #2c3752;
+
+  /* Tailwind neutral at the same lightness, tinted with the goura hue so the
+     grays sit with the logo. */
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f4f5f7;
+  --color-neutral-200: #e3e5e9;
+  --color-neutral-300: #d1d4db;
+  --color-neutral-400: #9aa1af;
+  --color-neutral-500: #6c7384;
+  --color-neutral-600: #4a5263;
+  --color-neutral-700: #374052;
+  --color-neutral-800: #1e2637;
+  --color-neutral-900: #0f1727;
+  --color-neutral-950: #050a16;
 }
 
 /* Tailwind 3 defaults that version 4 dropped. */
@@ -34,7 +48,7 @@
 }
 
 @utility btn-primary {
-  @apply bg-neutral-900 text-white hover:bg-neutral-700;
+  @apply bg-goura-900 text-white hover:bg-goura-700;
 }
 
 @utility btn-secondary {
