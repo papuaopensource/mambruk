@@ -19,13 +19,13 @@ const { page } = Astro.props
 // What the colour inputs show, this page's preset plus its overrides.
 const colors = resolveTheme(page?.theme ?? 'noir', page?.colors ?? null)
 const TOKEN_LABELS: Record<string, string> = {
-  bg: 'Latar halaman',
-  surface: 'Latar kartu',
-  fg: 'Teks utama',
-  muted: 'Teks pendukung',
-  btn_bg: 'Latar tombol',
-  btn_fg: 'Teks tombol',
-  btn_border: 'Garis dan bayangan tombol',
+  bg: 'Page background',
+  surface: 'Card background',
+  fg: 'Main text',
+  muted: 'Secondary text',
+  btn_bg: 'Button background',
+  btn_fg: 'Button text',
+  btn_border: 'Button border and shadow',
 }
 ---
 
@@ -37,9 +37,9 @@ const TOKEN_LABELS: Record<string, string> = {
 >
   <form id="pageForm" method="POST" action="/api/pages" class="card">
     <header class="border-b border-neutral-100 px-5 py-4">
-      <h2 class="text-sm font-semibold">Halaman bio</h2>
+      <h2 class="text-sm font-semibold">Bio page</h2>
       <p class="mt-0.5 text-sm text-neutral-500">
-        Handle, judul, dan tampilan halamanmu.
+        Your page's handle, title and look.
       </p>
     </header>
 
@@ -54,36 +54,36 @@ const TOKEN_LABELS: Record<string, string> = {
               value={page?.handle}
               readonly={!!page}
               required
-              placeholder="handle-kamu"
+              placeholder="your-handle"
               class="field rounded-l-none"
             />
           </span>
         </label>
         <label class="block">
-          <span class="field-label">Judul</span>
+          <span class="field-label">Title</span>
           <input
             name="title"
             value={page?.title}
             required
-            placeholder="Nama kamu atau komunitasmu"
+            placeholder="Your name or your community"
             class="field"
           />
         </label>
         <label class="block">
           <span class="field-label">
-            Tagline <span class="font-normal text-neutral-400">Opsional</span>
+            Tagline <span class="font-normal text-neutral-400">Optional</span>
           </span>
           <input
             name="tagline"
             value={page?.tagline ?? ''}
-            placeholder="Satu kalimat tentang halaman ini"
+            placeholder="One line about this page"
             class="field"
           />
         </label>
       </div>
 
       <fieldset>
-        <legend class="field-label">Tema</legend>
+        <legend class="field-label">Theme</legend>
         <div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
           {Object.entries(THEMES).map(([name, theme]) => <label
             class="cursor-pointer"
@@ -132,11 +132,11 @@ const TOKEN_LABELS: Record<string, string> = {
         <summary
           class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden"
         >
-          Atur warna sendiri
+          Pick your own colors
           <span
             class="flex items-center gap-2 text-xs font-normal text-neutral-500"
           >
-            <span class="group-open:hidden">Ikut tema</span>
+            <span class="group-open:hidden">Uses theme</span>
             <UiIcon
               name="arrow-down"
               class="size-3.5 transition group-open:rotate-180"
@@ -145,8 +145,8 @@ const TOKEN_LABELS: Record<string, string> = {
         </summary>
         <div class="border-t border-neutral-100 p-4">
           <p class="mb-4 text-xs text-pretty text-neutral-500">
-            Warna yang sama dengan tema tidak disimpan, jadi kamu tetap bisa
-            ganti tema kapan saja.
+            Colors that match the theme are not saved, so you can switch themes
+            any time.
           </p>
           <div class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {TOKENS.map((token) => <label
@@ -170,11 +170,11 @@ const TOKEN_LABELS: Record<string, string> = {
     >
       <p class="text-xs text-neutral-500">
         {page
-          ? 'Perubahan tampil setelah disimpan.'
-          : 'Huruf kecil, angka, dan tanda hubung. Handle tidak bisa diganti setelah diklaim.'}
+          ? 'Changes show once you save.'
+          : 'Lowercase letters, numbers and hyphens. You cannot change a handle after you claim it.'}
       </p>
       <button class="btn btn-primary">
-        {page ? 'Simpan perubahan' : 'Klaim handle'}
+        {page ? 'Save changes' : 'Claim handle'}
       </button>
     </footer>
   </form>
@@ -188,25 +188,25 @@ const TOKEN_LABELS: Record<string, string> = {
         target="_blank"
         rel="noopener"
       >
-        Buka
+        Open
         <UiIcon name="arrow-up-right" class="size-3" />
       </a>
     </div>
     <div
-      class="mx-auto mt-4 w-64 overflow-hidden rounded-[1.75rem] border-6 border-neutral-900 bg-white shadow-lg"
+      class="mx-auto mt-4 w-64 overflow-hidden rounded-[1.75rem] border-6 border-neutral-900 bg-white"
     >
       <!-- Rendered at phone width, then scaled into the 244px frame. -->
       <div class="h-122 overflow-hidden">
         <iframe
           id="preview"
           src={`/@${page.handle}`}
-          title="Preview halaman bio"
+          title="Bio page preview"
           class="h-195 w-97.5 origin-top-left scale-[0.6256] border-0"
         ></iframe>
       </div>
     </div>
     <p class="mt-3 text-center text-xs text-neutral-500">
-      Warna langsung berubah. Isi halaman berubah setelah disimpan.
+      Colors change right away. Content changes once you save.
     </p>
   </aside>}
 </div>

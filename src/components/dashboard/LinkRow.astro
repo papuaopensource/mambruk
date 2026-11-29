@@ -37,7 +37,7 @@ const { href, label, url, clicks } = Astro.props
     class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-xs font-medium text-neutral-700"
   >
     <UiIcon name="chart" class="size-3.5 text-goura-600" />
-    {clicks.toLocaleString('id-ID')} klik
+    {clicks.toLocaleString('en-US')} {clicks === 1 ? 'click' : 'clicks'}
   </span>
   <slot />
 </li>

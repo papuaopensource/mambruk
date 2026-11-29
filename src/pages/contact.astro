@@ -9,18 +9,18 @@ const ISSUES = 'https://github.com/papuaopensource/mambruk/issues'
 
 const CHANNELS = [
   {
-    title: 'Bug dan usulan fitur',
-    text: 'Buka issue di GitHub. Ceritakan apa yang terjadi dan langkah untuk mengulanginya, atau fitur apa yang kamu butuhkan.',
-    links: [{ label: 'Buka issue', href: `${ISSUES}/new` }],
+    title: 'Bugs and feature ideas',
+    text: 'Open an issue on GitHub. Tell us what happened and the steps to make it happen again, or what feature you need.',
+    links: [{ label: 'Open an issue', href: `${ISSUES}/new` }],
   },
   {
-    title: 'Link yang disalahgunakan',
-    text: 'Kalau kamu menemukan link pendek atau halaman bio yang dipakai untuk penipuan, phishing, atau malware, laporkan lewat issue dan sertakan link-nya.',
-    links: [{ label: 'Laporkan link', href: `${ISSUES}/new` }],
+    title: 'Abused links',
+    text: 'If you find a short link or bio page used for scams, phishing or malware, report it through an issue and include the link.',
+    links: [{ label: 'Report a link', href: `${ISSUES}/new` }],
   },
   {
-    title: 'Hapus data, keamanan, dan hal pribadi',
-    text: 'Untuk menghapus akun atau link, melaporkan celah keamanan, atau hal lain yang tidak cocok dibahas di tempat umum, hubungi Papua Open Source langsung. Jangan tulis detail celah keamanan di issue.',
+    title: 'Data deletion, security and private matters',
+    text: 'To delete your account or links, report a security hole, or raise anything that does not belong in public, contact Papua Open Source directly. Do not post security details in an issue.',
     links: [
       { label: 'papuaopensource.org', href: 'https://papuaopensource.org' },
       {
@@ -35,8 +35,8 @@ const CHANNELS = [
 ---
 
 <InfoPage
-  title="Kontak"
-  intro="Mambruk dikelola Papua Open Source. Pilih jalur yang paling sesuai dengan keperluanmu."
+  title="Contact"
+  intro="Mambruk is run by Papua Open Source. Pick the channel that fits what you need."
 >
   <div class="grid gap-4">
     {CHANNELS.map((channel) => <section class="card p-6">
@@ -58,11 +58,11 @@ const CHANNELS = [
     </section>)}
   </div>
   <p class="mt-8 text-sm text-neutral-500">
-    Pertanyaan umum soal cara pakai mungkin sudah terjawab di
+    Common questions about using Mambruk may already be answered in the
     <a
       class="font-medium text-neutral-900 underline underline-offset-4"
       href="/help"
-      >Pusat Bantuan</a
+      >Help Center</a
     >.
   </p>
 </InfoPage>

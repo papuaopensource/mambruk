@@ -12,7 +12,7 @@ const handle = Astro.originPathname.match(/^\/@([^/]+)\/?$/)?.[1]?.toLowerCase()
 const claimable = isHandle(handle)
 ---
 
-<Layout title="Halaman tidak ditemukan">
+<Layout title="Page not found">
   <SiteHeader />
 
   <main class="relative isolate flex-1 overflow-hidden">
@@ -22,22 +22,22 @@ const claimable = isHandle(handle)
     >
       <span class="badge font-mono">404</span>
       <h1 class="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
-        Halaman tidak ditemukan
+        Page not found
       </h1>
       <p class="mt-4 text-pretty text-neutral-600">
         {claimable ? (
           <>
-            Handle <span class="font-mono text-neutral-900">@{handle}</span>
-            belum dipakai siapa pun.
+            The handle <span class="font-mono text-neutral-900">@{handle}</span>
+            is still free.
           </>
         ) : (
-          'Tidak ada link atau halaman di alamat ini.'
+          'There is no link or page at this address.'
         )}
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a class="btn btn-primary" href="/">Kembali ke beranda</a>
+        <a class="btn btn-primary" href="/">Back to home</a>
         {claimable && <a class="btn btn-secondary" href="/dashboard"
-          >Klaim @{handle}</a
+          >Claim @{handle}</a
         >}
       </div>
     </div>

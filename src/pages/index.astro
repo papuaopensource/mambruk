@@ -14,18 +14,18 @@ const user = await getUser(Astro)
 const FEATURES = [
   {
     icon: 'link',
-    title: 'Tanpa daftar',
-    text: 'Tempel link, langsung dapat versi pendeknya.',
+    title: 'No sign-up',
+    text: 'Paste a link and get the short version right away.',
   },
   {
     icon: 'at',
-    title: 'Gampang diingat',
-    text: `Pakai namamu sendiri, misalnya ${host}/@kamu/ig.`,
+    title: 'Easy to remember',
+    text: `Use your own name, such as ${host}/@you/ig.`,
   },
   {
     icon: 'chart',
-    title: 'Jumlah klik',
-    text: 'Lihat berapa kali link-mu dibuka.',
+    title: 'Click counts',
+    text: 'See how many times your links were opened.',
   },
 ] as const
 
@@ -51,11 +51,11 @@ const PREVIEW_LINKS = [
         <h1
           class="text-5xl font-semibold tracking-tight text-balance sm:text-6xl"
         >
-          Pendekkan link.
-          <span class="block text-neutral-400">Kumpulkan di satu halaman.</span>
+          Shorten links.
+          <span class="block text-neutral-400">Keep them on one page.</span>
         </h1>
         <p class="mx-auto mt-5 max-w-xl text-lg text-pretty text-neutral-600">
-          Tempel link panjang, dapat link pendek.
+          Paste a long link, get a short one.
         </p>
 
         <form
@@ -64,34 +64,34 @@ const PREVIEW_LINKS = [
           data-base={SITE.origin}
         >
           <div
-            class="flex items-center gap-2 rounded-full border border-neutral-200 bg-white p-1.5 pl-4 shadow-sm transition focus-within:border-goura-400 focus-within:ring-4 focus-within:ring-goura-100"
+            class="flex items-center gap-2 rounded-full border border-neutral-200 bg-white p-1.5 pl-4 transition focus-within:border-goura-400 focus-within:ring-4 focus-within:ring-goura-100"
           >
             <UiIcon name="link" class="size-4 shrink-0 text-neutral-400" />
-            <label for="urlInput" class="sr-only">Link panjang</label>
+            <label for="urlInput" class="sr-only">Long link</label>
             <input
               type="url"
               id="urlInput"
               name="url"
-              placeholder="Tempel link panjang di sini"
+              placeholder="Paste a long link here"
               required
               class="h-9 min-w-0 flex-1 bg-transparent text-sm outline-hidden placeholder:text-neutral-400"
             />
             <button type="submit" id="shortenBtn" class="btn btn-primary">
-              Pendekkan
+              Shorten
             </button>
           </div>
           {user && <div
             class="mt-3 flex items-center justify-center gap-1 text-sm"
           >
             <span class="shrink-0 text-neutral-500"> {host}/ </span>
-            <label for="codeInput" class="sr-only">Link custom</label>
+            <label for="codeInput" class="sr-only">Custom link</label>
             <input
               id="codeInput"
               name="code"
-              placeholder="link-custom"
+              placeholder="custom-link"
               pattern="[A-Za-z0-9_\-]{4,32}"
               maxlength="32"
-              title="4 sampai 32 karakter: huruf, angka, tanda hubung, atau garis bawah"
+              title="4 to 32 characters: letters, numbers, hyphens or underscores"
               class="w-40 border-b border-dashed border-neutral-300 bg-transparent py-0.5 outline-hidden placeholder:text-neutral-400 focus:border-goura-500"
             />
           </div>}
@@ -99,7 +99,7 @@ const PREVIEW_LINKS = [
 
         <div id="result" class="mx-auto mt-4 hidden max-w-xl">
           <div class="flex items-center justify-center gap-2">
-            <label for="shortUrl" class="sr-only">Link pendekmu</label>
+            <label for="shortUrl" class="sr-only">Your short link</label>
             <input
               type="text"
               id="shortUrl"
@@ -108,7 +108,7 @@ const PREVIEW_LINKS = [
             />
             <button id="copyBtn" type="button" class="btn btn-secondary">
               <UiIcon name="copy" class="size-3.5" />
-              <span id="copyLabel">Salin</span>
+              <span id="copyLabel">Copy</span>
             </button>
           </div>
         </div>
@@ -122,22 +122,22 @@ const PREVIEW_LINKS = [
 
         <p class="mt-4 text-xs text-neutral-500">
           {user ? (
-            'Kosongkan link custom kalau ingin link acak.'
+            'Leave the custom link empty for a random one.'
           ) : (
             <>
               <a
                 class="underline underline-offset-2 hover:text-neutral-900"
                 href="/login"
-                >Masuk</a
+                >Sign in</a
               >
-              untuk memilih link sendiri.
+              to pick your own link.
             </>
           )}
-          Dengan memendekkan link, kamu setuju dengan
+          By shortening a link, you agree to the
           <a
             class="underline underline-offset-2 hover:text-neutral-900"
             href="/terms"
-            >Syarat dan Ketentuan</a
+            >Terms of Service</a
           >.
         </p>
       </div>
@@ -146,22 +146,22 @@ const PREVIEW_LINKS = [
     <section class="mx-auto max-w-5xl px-4 sm:px-6">
       <div class="card grid overflow-hidden lg:grid-cols-2">
         <div class="p-8 sm:p-10">
-          <p class="text-sm font-medium text-goura-600">Halaman bio</p>
+          <p class="text-sm font-medium text-goura-600">Bio page</p>
           <h2 class="mt-2 text-3xl font-semibold tracking-tight">
-            Satu alamat untuk semua link-mu
+            One address for all your links
           </h2>
           <p class="mt-3 text-pretty text-neutral-600">
-            Kumpulkan semua link-mu di
+            Keep all your links at
             <span class="font-mono text-sm text-neutral-900"
               >{host}/@handle</span
             >.
           </p>
           <div class="mt-6 flex flex-wrap gap-3">
             <a class="btn btn-primary" href={user ? '/dashboard' : '/login'}>
-              {user ? 'Buka dashboard' : 'Buat halaman bio'}
+              {user ? 'Open dashboard' : 'Make a bio page'}
             </a>
             <a class="btn btn-secondary" href="/@papuaopensource">
-              Lihat contoh
+              See an example
             </a>
           </div>
         </div>
@@ -172,12 +172,12 @@ const PREVIEW_LINKS = [
         >
           <div class="bg-grid absolute inset-0"></div>
           <div
-            class="relative w-64 rounded-t-[2rem] border border-b-0 border-neutral-200 bg-white px-5 pt-8 pb-6 shadow-xl"
+            class="relative w-64 rounded-t-[2rem] border border-b-0 border-neutral-200 bg-white px-5 pt-8 pb-6"
           >
             <img
               src="/assets/pos-logo.png"
               alt=""
-              class="mx-auto size-14 rounded-full shadow-sm"
+              class="mx-auto size-14 rounded-full"
             />
             <p class="mt-3 text-center text-sm font-semibold">
               Papua Open Source
@@ -197,7 +197,7 @@ const PREVIEW_LINKS = [
 
     <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
       <h2 class="text-center text-2xl font-semibold tracking-tight">
-        Yang bisa kamu lakukan
+        What you can do
       </h2>
       <div class="mt-10 grid gap-4 sm:grid-cols-3">
         {FEATURES.map((feature) => <div class="card p-5">
@@ -233,12 +233,12 @@ const PREVIEW_LINKS = [
 
   // The API answers in English, so the page words its own errors by status.
   const ERRORS: Record<number, string> = {
-    400: 'Link ini tidak bisa dipendekkan. Periksa lagi alamatnya, dan pastikan bukan link dari layanan pemendek lain.',
-    401: 'Masuk dulu untuk memilih link sendiri.',
-    409: 'Link itu sudah dipakai. Coba yang lain.',
-    429: 'Terlalu banyak permintaan. Coba lagi dalam satu menit.',
+    400: 'This link cannot be shortened. Check the address, and make sure it is not from another link shortener.',
+    401: 'Sign in first to pick your own link.',
+    409: 'That link is taken. Try another one.',
+    429: 'Too many requests. Try again in a minute.',
   }
-  const FALLBACK = 'Ada masalah di server. Coba lagi sebentar lagi.'
+  const FALLBACK = 'Something went wrong on the server. Try again in a moment.'
 
   const showError = (message: string) => {
     error.querySelector('p')!.textContent = message
@@ -251,7 +251,7 @@ const PREVIEW_LINKS = [
     if (!url) return
 
     shortenBtn.disabled = true
-    shortenBtn.textContent = 'Memproses...'
+    shortenBtn.textContent = 'Shortening...'
     error.classList.add('hidden')
     result.classList.add('hidden')
 
@@ -276,7 +276,7 @@ const PREVIEW_LINKS = [
       showError(FALLBACK)
     } finally {
       shortenBtn.disabled = false
-      shortenBtn.textContent = 'Pendekkan'
+      shortenBtn.textContent = 'Shorten'
     }
   })
 
@@ -287,7 +287,7 @@ const PREVIEW_LINKS = [
       shortUrlInput.select()
       document.execCommand('copy')
     }
-    copyLabel.textContent = 'Tersalin'
-    setTimeout(() => (copyLabel.textContent = 'Salin'), 2000)
+    copyLabel.textContent = 'Copied'
+    setTimeout(() => (copyLabel.textContent = 'Copy'), 2000)
   })
 </script>
