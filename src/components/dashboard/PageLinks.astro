@@ -17,22 +17,22 @@ export interface Props {
 const { links } = Astro.props
 const sections = [...new Set(links.map((l) => l.section).filter(Boolean))]
 const MOVES = [
-  { direction: 'up', label: 'Naikkan', glyph: '↑' },
-  { direction: 'down', label: 'Turunkan', glyph: '↓' },
+  { direction: 'up', label: 'Move up', glyph: '↑' },
+  { direction: 'down', label: 'Move down', glyph: '↓' },
 ] as const
 ---
 
 <section class="card">
   <header class="border-b border-neutral-100 px-5 py-4">
-    <h2 class="text-sm font-semibold">Tombol</h2>
+    <h2 class="text-sm font-semibold">Buttons</h2>
     <p class="mt-0.5 text-sm text-neutral-500">
-      Yang dilihat pengunjung di halamanmu, dari atas ke bawah.
+      What visitors see on your page, from top to bottom.
     </p>
   </header>
 
   {links.length === 0 ? (
     <p class="px-5 py-10 text-center text-sm text-neutral-500">
-      Halamanmu masih kosong. Tambahkan tombol pertama di bawah.
+      Your page is empty. Add the first button below.
     </p>
   ) : (
     <ul class="divide-y divide-neutral-100">
@@ -80,9 +80,9 @@ const MOVES = [
         <form
           method="POST"
           action="/api/page-links"
-          data-confirm="Hapus tombol ini?"
-          data-confirm-text={`"${link.label}" akan hilang dari halaman bio-mu.`}
-          data-confirm-label="Hapus"
+          data-confirm="Delete this button?"
+          data-confirm-text={`"${link.label}" will be removed from your bio page.`}
+          data-confirm-label="Delete"
           data-confirm-danger
         >
           <input type="hidden" name="action" value="delete" />
@@ -90,7 +90,7 @@ const MOVES = [
           <button
             class="rounded-md px-2 py-1 text-xs font-medium text-neutral-500 hover:bg-red-50 hover:text-red-600"
           >
-            Hapus
+            Delete
           </button>
         </form>
       </li>)}
@@ -109,7 +109,7 @@ const MOVES = [
         <input
           name="label"
           required
-          placeholder="Instagram kami"
+          placeholder="Our Instagram"
           class="field"
         />
       </label>
@@ -119,28 +119,28 @@ const MOVES = [
           type="url"
           name="url"
           required
-          placeholder="https://tujuan.com/..."
+          placeholder="https://example.com/..."
           class="field"
         />
       </label>
       <label class="block sm:col-span-2">
         <span class="field-label">
-          Deskripsi <span class="font-normal text-neutral-400">Opsional</span>
+          Description <span class="font-normal text-neutral-400">Optional</span>
         </span>
         <input
           name="description"
-          placeholder="Keterangan singkat di bawah label"
+          placeholder="A short note under the label"
           class="field"
         />
       </label>
       <label class="block">
         <span class="field-label">
-          Bagian <span class="font-normal text-neutral-400">Opsional</span>
+          Section <span class="font-normal text-neutral-400">Optional</span>
         </span>
         <input
           name="section"
           list="sections"
-          placeholder="Sosial"
+          placeholder="Social"
           class="field"
         />
         <datalist id="sections">
@@ -150,9 +150,9 @@ const MOVES = [
         </datalist>
       </label>
       <label class="block">
-        <span class="field-label">Ikon</span>
+        <span class="field-label">Icon</span>
         <select name="icon" class="field">
-          <option value="">Bawaan</option>
+          <option value="">Default</option>
           {ICON_NAMES.map((name) => <option value={name}>{name}</option>)}
         </select>
       </label>
@@ -160,8 +160,8 @@ const MOVES = [
     <footer
       class="flex items-center justify-between gap-3 rounded-b-xl border-t border-neutral-100 bg-neutral-50 px-5 py-3"
     >
-      <p class="text-xs text-neutral-500">Label dan link wajib diisi.</p>
-      <button class="btn btn-primary">Tambah tombol</button>
+      <p class="text-xs text-neutral-500">Label and link are required.</p>
+      <button class="btn btn-primary">Add button</button>
     </footer>
   </form>
 </section>

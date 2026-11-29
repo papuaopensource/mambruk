@@ -15,8 +15,8 @@ const host = new URL(url).host
 ---
 
 <Layout
-  title={`Membuka ${host}`}
-  description={`Link pendek dari Mambruk menuju ${host}.`}
+  title={`Opening ${host}`}
+  description={`A Mambruk short link to ${host}.`}
   noindex
 >
   <noscript slot="head">
@@ -34,7 +34,7 @@ const host = new URL(url).host
       data-seconds={SECONDS}
     >
       <Logo class="mx-auto size-10" />
-      <p class="mt-6 text-sm text-neutral-500">Kamu akan dibawa ke</p>
+      <p class="mt-6 text-sm text-neutral-500">You are going to</p>
       <p class="mt-1 text-2xl font-semibold tracking-tight break-all">{host}</p>
       <p class="mt-2 line-clamp-2 font-mono text-xs break-all text-neutral-500">
         {url}
@@ -52,26 +52,26 @@ const host = new URL(url).host
         class="mt-3 text-sm text-neutral-600"
         aria-live="polite"
       >
-        Dibuka dalam <span id="redirect-count">{SECONDS}</span> detik
+        Opening in {SECONDS} seconds
       </p>
 
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         <a class="btn btn-primary" href={url}>
-          Buka sekarang
+          Open now
           <UiIcon name="arrow-up-right" class="size-3.5" />
         </a>
         <button id="redirect-cancel" type="button" class="btn btn-secondary">
-          Batal
+          Cancel
         </button>
       </div>
 
       <p class="mt-8 text-xs text-pretty text-neutral-400">
-        Mambruk tidak memeriksa isi situs tujuan. Pastikan alamatnya sesuai
-        harapanmu, atau
+        Mambruk does not check what is on the target site. Make sure the address
+        is what you expect, or
         <a
           class="underline underline-offset-2 hover:text-neutral-700"
           href="/contact"
-          >laporkan link ini</a
+          >report this link</a
         >.
       </p>
     </div>
@@ -80,7 +80,6 @@ const host = new URL(url).host
 
 <script>
   const root = document.getElementById('redirect') as HTMLElement
-  const count = document.getElementById('redirect-count') as HTMLElement
   const status = document.getElementById('redirect-status') as HTMLElement
   const bar = document.getElementById('redirect-bar') as HTMLElement
   const cancel = document.getElementById('redirect-cancel') as HTMLElement
@@ -90,7 +89,7 @@ const host = new URL(url).host
   const timer = setInterval(() => {
     left -= 1
     if (left > 0) {
-      count.textContent = String(left)
+      status.textContent = `Opening in ${left} ${left === 1 ? 'second' : 'seconds'}`
       return
     }
     clearInterval(timer)
@@ -101,7 +100,7 @@ const host = new URL(url).host
   cancel.addEventListener('click', () => {
     clearInterval(timer)
     bar.style.animationPlayState = 'paused'
-    status.textContent = 'Pengalihan dibatalkan.'
+    status.textContent = 'Redirect canceled.'
     cancel.remove()
   })
 </script>

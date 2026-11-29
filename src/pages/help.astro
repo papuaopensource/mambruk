@@ -7,144 +7,143 @@ export const prerender = false
 ---
 
 <InfoPage
-  title="Pusat Bantuan"
-  intro="Jawaban untuk pertanyaan yang paling sering muncul. Kalau belum ketemu, hubungi kami."
+  title="Help Center"
+  intro="Answers to the questions people ask most. If yours is not here, contact us."
 >
   <div class="prose-page">
-    <h2>Link pendek</h2>
-    <Faq q="Bagaimana cara membuat link pendek?">
+    <h2>Short links</h2>
+    <Faq q="How do I make a short link?">
       <p>
-        Tempel link panjang di kotak di <a href="/">beranda</a>, lalu tekan
-        Pendekkan. Tidak perlu akun.
+        Paste a long link into the box on the <a href="/">home page</a>, then
+        press Shorten. No account needed.
       </p>
     </Faq>
-    <Faq q="Kenapa link-ku ditolak?">
-      <p>Link akan ditolak kalau:</p>
+    <Faq q="Why was my link rejected?">
+      <p>A link is rejected when:</p>
       <ul>
         <li>
-          alamatnya tidak diawali <code>http</code> atau <code>https</code>;
+          the address does not start with <code>http</code> or <code>https</code
+          >;
         </li>
-        <li>memakai alamat IP langsung, bukan nama domain;</li>
+        <li>it uses a raw IP address instead of a domain name;</li>
         <li>
-          berasal dari layanan pemendek lain, seperti <code>bit.ly</code> atau
+          it comes from another link shortener, such as <code>bit.ly</code> or
           <code>tinyurl.com</code>;
         </li>
         <li>
-          mengarah ke file program, seperti <code>.exe</code> atau
+          it points to a program file, such as <code>.exe</code> or
           <code>.bat</code>;
         </li>
-        <li>panjangnya lebih dari 2.048 karakter;</li>
-        <li>alamatnya mengandung pola yang sering dipakai untuk spam.</li>
+        <li>it is longer than 2,048 characters;</li>
+        <li>the address contains patterns often used for spam.</li>
       </ul>
     </Faq>
-    <Faq q="Apakah ada batasnya?">
+    <Faq q="Is there a limit?">
       <p>
-        Ada. Dari satu alamat IP, kamu bisa membuat 10 link pendek dan membuka
-        100 link per menit. Kalau lewat batas, tunggu sebentar lalu coba lagi.
+        Yes. From one IP address, you can make 10 short links and open 100 links
+        per minute. If you go over, wait a moment and try again.
       </p>
     </Faq>
-    <Faq q="Bisakah link pendek diubah atau dihapus?">
+    <Faq q="Can I edit or delete a short link?">
       <p>
-        Alias bisa kamu ubah tujuannya atau hapus sendiri di dashboard, lewat
-        tombol Ubah dan Hapus di bagian Alias. Link pendek lainnya belum bisa
-        diubah dari situs. Link yang dibuat tanpa akun tidak terhubung ke siapa
-        pun, jadi kalau ada yang perlu dihapus, hubungi kami lewat halaman
-        <a href="/contact">Kontak</a>.
+        You can change where an alias goes, or delete it, in the dashboard with
+        the Edit and Delete buttons under Aliases. Other short links cannot be
+        edited on the site yet. Links made without an account are not tied to
+        anyone, so if one needs to be removed, contact us through the
+        <a href="/contact">Contact</a> page.
       </p>
     </Faq>
-    <Faq q="Berapa lama link pendek berlaku?">
-      <p>Tidak ada masa berlaku. Link tetap aktif sampai dihapus.</p>
+    <Faq q="How long does a short link last?">
+      <p>There is no expiry. A link stays active until it is deleted.</p>
     </Faq>
-    <Faq q="Bisakah memilih link sendiri?">
+    <Faq q="Can I pick my own link?">
       <p>
-        Bisa, kalau sudah <a href="/login">masuk</a>. Di beranda akan muncul
-        kolom kedua untuk link custom, misalnya <code>{host}/acara-kita</code>.
-        Panjangnya 4 sampai 32 karakter, berisi huruf, angka, tanda hubung, atau
-        garis bawah. Beberapa kata seperti <code>about</code> dan
-        <code>login</code> tidak bisa dipakai. Link yang kamu buat saat masuk
-        muncul di dashboard.
+        Yes, once you <a href="/login">sign in</a>. A second field for a custom
+        link shows up on the home page, such as <code>{host}/our-event</code>.
+        It takes 4 to 32 characters: letters, numbers, hyphens or underscores.
+        Some words, like <code>about</code> and <code>login</code>, cannot be
+        used. Links you make while signed in show up in the dashboard.
       </p>
     </Faq>
-    <Faq q="Kenapa ada hitungan mundur sebelum link dibuka?">
+    <Faq q="Why is there a countdown before a link opens?">
       <p>
-        Link yang dibuat tanpa akun menampilkan alamat tujuannya dulu, supaya
-        kamu bisa melihat ke mana link itu mengarah. Setelah 3 detik halaman
-        tujuan terbuka sendiri. Kamu juga bisa menekan Buka sekarang, atau Batal
-        kalau alamatnya terlihat aneh. Alias dan link milik pengguna yang sudah
-        masuk langsung dibuka.
-      </p>
-    </Faq>
-
-    <h2>Halaman bio</h2>
-    <Faq q="Bagaimana cara membuat halaman bio?">
-      <p>
-        <a href="/login">Masuk</a> dengan GitHub atau Google, buka dashboard,
-        pilih handle, isi judul, lalu tekan Klaim handle. Halamanmu langsung
-        bisa dibuka di <code>{host}/@handle</code>.
-      </p>
-    </Faq>
-    <Faq q="Apa aturan handle?">
-      <p>
-        Panjangnya 2 sampai 30 karakter, berisi huruf kecil, angka, dan tanda
-        hubung, dan diawali huruf atau angka. Beberapa kata seperti
-        <code>about</code>, <code>help</code>, dan <code>admin</code>
-        dicadangkan.
-      </p>
-    </Faq>
-    <Faq q="Bisakah handle diganti?">
-      <p>
-        Belum. Setiap akun punya satu halaman, dan handle-nya tidak bisa diubah
-        setelah diklaim.
-      </p>
-    </Faq>
-    <Faq q="Bagaimana mengatur tombol di halaman bio?">
-      <p>
-        Buka bagian Tombol di dashboard. Di sana kamu bisa menambah tombol,
-        mengubah urutannya dengan panah naik dan turun, atau menghapusnya.
-        Tombol berurutan yang punya nama bagian sama tampil dalam satu kelompok.
-      </p>
-    </Faq>
-    <Faq q="Bagaimana mengganti tema dan warna?">
-      <p>
-        Pilih tema di dashboard. Untuk warna lain, buka Atur warna sendiri.
-        Preview di sebelahnya langsung berubah, dan halamanmu ikut berubah
-        setelah kamu menyimpan.
+        Links made without an account show their destination first, so you can
+        see where the link goes. After 3 seconds the destination opens by
+        itself. You can also press Open now, or Cancel if the address looks odd.
+        Aliases and links owned by signed-in users open right away.
       </p>
     </Faq>
 
-    <h2>Alias</h2>
-    <Faq q="Apa itu alias?">
+    <h2>Bio pages</h2>
+    <Faq q="How do I make a bio page?">
       <p>
-        Link pendek di bawah handle-mu, misalnya <code>{host}/@handle/ig</code>.
-        Lebih mudah diingat daripada kode acak, dan jumlah kliknya terlihat di
-        dashboard.
+        <a href="/login">Sign in</a> with GitHub or Google, open the dashboard,
+        pick a handle, fill in a title, then press Claim handle. Your page is
+        live at <code>{host}/@handle</code> right away.
       </p>
     </Faq>
-    <Faq q="Apa aturan alias?">
+    <Faq q="What are the rules for handles?">
       <p>
-        Panjangnya 1 sampai 32 karakter, berisi huruf kecil, angka, tanda
-        hubung, dan garis bawah, dan diawali huruf atau angka. Alias hanya bisa
-        dibuat di bawah handle milikmu sendiri.
+        2 to 30 characters: lowercase letters, numbers and hyphens, starting
+        with a letter or number. Some words, like <code>about</code>,
+        <code>help</code> and <code>admin</code>, are reserved.
       </p>
     </Faq>
-    <Faq q="Bagaimana klik dihitung?">
+    <Faq q="Can I change my handle?">
       <p>
-        Setiap kali alias atau link milikmu dibuka, angkanya bertambah satu.
-        Mambruk tidak mencatat siapa yang membukanya.
+        Not yet. Each account has one page, and its handle cannot change after
+        you claim it.
+      </p>
+    </Faq>
+    <Faq q="How do I manage the buttons on my bio page?">
+      <p>
+        Open Buttons in the dashboard. There you can add buttons, reorder them
+        with the up and down arrows, or delete them. Buttons next to each other
+        that share a section name show up as one group.
+      </p>
+    </Faq>
+    <Faq q="How do I change the theme and colors?">
+      <p>
+        Pick a theme in the dashboard. For other colors, open Pick your own
+        colors. The preview next to it changes right away, and your page changes
+        once you save.
       </p>
     </Faq>
 
-    <h2>Akun</h2>
-    <Faq q="Bisa masuk pakai apa?">
+    <h2>Aliases</h2>
+    <Faq q="What is an alias?">
       <p>
-        GitHub atau Google. Kami menyimpan nama, email, dan foto profil dari
-        akun itu. Selengkapnya ada di <a href="/privacy">Kebijakan Privasi</a>.
+        A short link under your handle, such as <code>{host}/@handle/ig</code>.
+        It is easier to remember than a random code, and its click count shows
+        in the dashboard.
       </p>
     </Faq>
-    <Faq q="Bagaimana cara menghapus akun?">
+    <Faq q="What are the rules for aliases?">
       <p>
-        Belum ada tombol hapus akun di dashboard. Hubungi kami lewat halaman
-        <a href="/contact">Kontak</a> dan sebutkan akun yang ingin dihapus.
+        1 to 32 characters: lowercase letters, numbers, hyphens and underscores,
+        starting with a letter or number. You can make aliases under your own
+        handle, and nobody else's.
+      </p>
+    </Faq>
+    <Faq q="How are clicks counted?">
+      <p>
+        Each time one of your aliases or links is opened, its count goes up by
+        one. Mambruk does not record who opened it.
+      </p>
+    </Faq>
+
+    <h2>Account</h2>
+    <Faq q="What can I sign in with?">
+      <p>
+        GitHub or Google. We keep the name, email and profile photo from that
+        account. More in the <a href="/privacy">Privacy Policy</a>.
+      </p>
+    </Faq>
+    <Faq q="How do I delete my account?">
+      <p>
+        There is no button to delete an account in the dashboard yet. Contact us
+        through the <a href="/contact">Contact</a> page and say which account
+        you want deleted.
       </p>
     </Faq>
   </div>
