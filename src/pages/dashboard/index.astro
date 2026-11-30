@@ -94,15 +94,7 @@ const initial = (user.name ?? user.email).charAt(0).toUpperCase()
         {user.name ?? user.email}
       </span>
     </span>
-    <form
-      method="POST"
-      action="/api/auth/logout"
-      data-confirm="Sign out of Mambruk?"
-      data-confirm-text="You need to sign in again to manage your page and links."
-      data-confirm-label="Sign out"
-    >
-      <button class="btn btn-ghost">Sign out</button>
-    </form>
+    <a class="btn btn-ghost" href="/settings">Settings</a>
   </SiteHeader>
 
   <main class="flex-1 bg-neutral-50">
