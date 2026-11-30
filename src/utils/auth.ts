@@ -98,16 +98,15 @@ export async function spendLoginToken(db: D1Database, token: string) {
     .first<{ email: string; name: string | null }>()
 }
 
-// findUserId returns the account id for the address. Accounts from the OAuth
-// days match by email too, the oldest first.
-export async function findUserId(db: D1Database, email: string) {
-  const row = await db
+// findUser returns the account for the address. Accounts from the OAuth days
+// match by email too, the oldest first.
+export async function findUser(db: D1Database, email: string) {
+  return db
     .prepare(
-      'SELECT id FROM users WHERE lower(email) = ? ORDER BY created_at LIMIT 1'
+      'SELECT id, name FROM users WHERE lower(email) = ? ORDER BY created_at LIMIT 1'
     )
     .bind(email)
-    .first<{ id: string }>()
-  return row?.id ?? null
+    .first<{ id: string; name: string | null }>()
 }
 
 export async function findOrCreateUser(
@@ -115,8 +114,8 @@ export async function findOrCreateUser(
   email: string,
   name: string | null
 ) {
-  const existing = await findUserId(db, email)
-  if (existing) return existing
+  const existing = await findUser(db, email)
+  if (existing) return existing.id
 
   const id = crypto.randomUUID()
   await db

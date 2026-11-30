@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro'
 import { env } from 'cloudflare:workers'
 import { normalizeEmail, normalizeName } from '@/utils/emailLogin.js'
-import { createLoginToken, dropLoginToken, findUserId } from '@/utils/auth'
+import { createLoginToken, dropLoginToken, findUser } from '@/utils/auth'
 import { MAILS, canSendMail, sendMail } from '@/utils/mail'
 import { RATE_LIMITS, getClientIP } from '@/utils/rateLimiter'
 
@@ -29,24 +29,26 @@ export const POST: APIRoute = async (context) => {
 
   // The request origin, so a link asked for on a preview opens that preview.
   const origin = context.url.origin
-  const userId = await findUserId(db, email)
+  const user = await findUser(db, email)
 
-  if (!signUp && !userId) {
+  if (!signUp && !user) {
     const sent = await sendMail(email, MAILS.noAccount, `${origin}/signup`)
     return back(sent ? 'sent=1' : 'error=send_failed')
   }
 
-  const token = await createLoginToken(db, email, userId ? null : name)
+  const token = await createLoginToken(db, email, user ? null : name)
   if (!token) return back('error=too_many')
 
   const link = new URL('/login/verify', origin)
   link.searchParams.set('token', token)
   const mail = !signUp
     ? MAILS.signIn
-    : userId
+    : user
       ? MAILS.alreadyRegistered
       : MAILS.signUp
-  if (!(await sendMail(email, mail, link.href))) {
+  // The greeting uses the name on the account. A name typed into the sign-up
+  // form could be anything, sent to anyone's address.
+  if (!(await sendMail(email, mail, link.href, user?.name))) {
     await dropLoginToken(db, token)
     return back('error=send_failed')
   }
