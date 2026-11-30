@@ -54,6 +54,6 @@ test('mailText carries the same parts in plain text', () => {
   assert.ok(text.startsWith('Hi Theis,\n\n'))
   assert.ok(text.includes(`${MAIL.action}: ${link}`))
   assert.ok(text.includes(MAIL.outro))
-  assert.ok(text.includes('https://mambr.uk/help'))
+  assert.match(text, /^Need help\? https:\/\/mambr\.uk\/help$/m)
   assert.ok(mailText(MAIL, link).startsWith('Hi there,'))
 })
