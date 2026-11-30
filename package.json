@@ -16,7 +16,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "types": "wrangler types --env-file .env.example",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "prepare": "husky"
   },
   "dependencies": {
@@ -26,12 +26,12 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.0-beta",
     "wrangler": "^4.168.0"
   },
   "lint-staged": {
