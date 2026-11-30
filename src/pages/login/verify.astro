@@ -18,7 +18,6 @@ const valid = isToken(token)
       ? 'Press the button to finish on this device.'
       : 'The address looks cut off. Ask for a new link and open it from the email.'
   }
-  noindex
 >
   {valid ? (
     <form method="POST" action="/api/auth/verify">

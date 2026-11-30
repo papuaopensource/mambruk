@@ -35,6 +35,8 @@ src/pages/
   signup.astro               get started, asks for a name and an email
   dashboard/index.astro      dashboard, needs a session
   app.ts                     legacy /app, 301 to /dashboard
+  robots.txt.ts              crawler rules, prerendered
+  sitemap.xml.ts             text pages and published bio pages
   api/shorten.ts             anonymous shortening
   api/links.ts               add, update and delete aliases under a handle
   api/pages.ts               claim and edit a bio page
@@ -48,6 +50,7 @@ src/utils/
   emailLogin.js              email, name and token shapes, token hash
   mail.ts                    sign-in emails through Resend
   theme.js                   bio page themes and colors
+  sitemap.js                 sitemap XML
   icons.js                   named icon map
   urlValidator.ts            target URL checks
   rateLimiter.ts             sliding window over KV

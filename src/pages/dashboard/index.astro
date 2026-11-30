@@ -78,7 +78,7 @@ if (db) {
 const initial = (user.name ?? user.email).charAt(0).toUpperCase()
 ---
 
-<Layout title="Dashboard - Mambruk">
+<Layout title="Dashboard - Mambruk" noindex>
   <SiteHeader user={user}>
     <span class="hidden items-center gap-2 pr-1 text-sm sm:flex">
       {user.avatar_url ? (

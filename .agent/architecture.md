@@ -17,6 +17,8 @@
 /help, /privacy,
 /terms
 /palette             site colors, noindex, not linked
+/robots.txt          crawler rules, built at build time
+/sitemap.xml         text pages and published bio pages from D1
 ```
 
 `@` keeps handles and root codes apart. Handles skip the reserved words in
@@ -30,6 +32,10 @@
   as a click, kept alive with `locals.cfContext.waitUntil`.
 - Other redirects are 302. A 301 is cached by browsers, so a target could never
   change. The one 301 is `/app`, a route that moved for good.
+- Link previews use `/assets/og.png`, 1200×630, unless a page passes its own
+  image, such as a bio photo, which gets the small card. Pages behind
+  `AuthPage.astro`, the dashboard, the redirect countdown and `/palette` are
+  noindex.
 - A custom root code needs a session and passes `isCustomCode` in `code.js`,
   which keeps reserved words off the root. `links.user_id` records the owner.
 - Unknown codes, aliases and handles call `rewrite('/404')`. The page keeps the
