@@ -9,16 +9,27 @@ export interface Props {
   noindex?: boolean
 }
 
+// The default link preview, sized for the large card. A page's own image, such
+// as a bio photo, has an unknown shape and gets the small card.
+const CARD = {
+  src: '/assets/og.png',
+  width: 1200,
+  height: 630,
+  alt: 'Mambruk, free short links and bio pages',
+}
+// goura-900, the circle behind the head in the logo
+const THEME_COLOR = '#2c3752'
+
 const {
   title = 'Mambruk - Free short links and bio pages',
   description = 'Shorten links and keep all your links on one bio page. Free and open source.',
-  image = '/assets/logo.png',
+  image,
   noindex = false,
 } = Astro.props
 
 // Crawlers need absolute URLs. A malformed image leaves og:image out.
-const ogUrl = new URL(Astro.url.pathname, SITE).href
-const ogImage = URL.parse(image, SITE)?.href
+const url = new URL(Astro.url.pathname, SITE).href
+const ogImage = URL.parse(image ?? CARD.src, SITE)?.href
 ---
 
 <!doctype html>
@@ -31,13 +42,27 @@ const ogImage = URL.parse(image, SITE)?.href
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content={THEME_COLOR} />
+    <meta property="og:site_name" content="Mambruk" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={ogUrl} />
+    <meta property="og:url" content={url} />
     <meta property="og:locale" content="en_US" />
     {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content="summary" />
+    {!image && (
+      <>
+        <meta property="og:image:width" content={String(CARD.width)} />
+        <meta property="og:image:height" content={String(CARD.height)} />
+        <meta property="og:image:alt" content={CARD.alt} />
+      </>
+    )}
+    <meta
+      name="twitter:card"
+      content={image ? 'summary' : 'summary_large_image'}
+    />
+    <meta name="twitter:site" content="@papuaopensource" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="preconnect" href="https://fonts.bunny.net" />
     <link
