@@ -43,13 +43,7 @@ export const POST: APIRoute = async (context) => {
     .prepare('SELECT user_id FROM pages WHERE handle = ?')
     .bind(handle)
     .first<{ user_id: string | null }>()
-  // A deleted account's handle stays retired, so links already shared under
-  // it never open someone else's page.
-  const retired = await db
-    .prepare('SELECT 1 FROM retired_handles WHERE handle = ?')
-    .bind(handle)
-    .first()
-  if (retired || (taken && taken.user_id !== user.id)) {
+  if (taken && taken.user_id !== user.id) {
     return json({ error: 'Handle is taken' }, 409)
   }
 

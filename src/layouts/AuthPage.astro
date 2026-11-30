@@ -1,12 +1,12 @@
 ---
-// Shell for sign in, get started and the pages of emailed links. It words the
-// ?error= and ?notice= codes the routes send back. None of these pages belong
-// in search, so all of them are noindex.
+// Shell for sign in, get started and the emailed link's page. It words the
+// ?error= codes the auth routes send back. None of these pages belong in
+// search, so all of them are noindex.
 import Layout from './Layout.astro'
 import SiteHeader from '@/components/SiteHeader.astro'
 import SiteFooter from '@/components/SiteFooter.astro'
 import Logo from '@/components/Logo.astro'
-import { FORM_ERRORS } from '@/utils/formErrors'
+import { NAME_MAX } from '@/utils/emailLogin.js'
 
 export interface Props {
   title: string
@@ -16,14 +16,15 @@ export interface Props {
 
 const { title, heading, intro } = Astro.props
 
-// Where /settings sends someone who is no longer signed in.
-const NOTICES: Record<string, string> = {
-  email_changed: 'Your email address has changed. Sign in with the new one.',
-  account_deleted:
-    'Your account is deleted, with its bio page and links. Thank you for using Mambruk.',
+const ERRORS: Record<string, string> = {
+  invalid_email: 'Enter a valid email address.',
+  invalid_name: `Enter your name, up to ${NAME_MAX} characters.`,
+  email_unavailable: 'Emails are not going out right now. Try again later.',
+  too_many: 'Too many emails asked for. Wait a few minutes and try again.',
+  send_failed: 'The email could not be sent. Try again in a moment.',
+  link_invalid: 'That link has expired or was already used. Ask for a new one.',
 }
-const error = FORM_ERRORS[Astro.url.searchParams.get('error') ?? '']
-const notice = NOTICES[Astro.url.searchParams.get('notice') ?? '']
+const error = ERRORS[Astro.url.searchParams.get('error') ?? '']
 ---
 
 <Layout title={title} noindex>
@@ -40,12 +41,6 @@ const notice = NOTICES[Astro.url.searchParams.get('notice') ?? '']
           role="alert"
         >
           {error}
-        </p>}
-        {notice && <p
-          class="mt-5 rounded-lg border border-goura-200 bg-goura-50 px-3 py-2 text-left text-sm text-goura-700"
-          role="status"
-        >
-          {notice}
         </p>}
         <div class="mt-7">
           <slot />

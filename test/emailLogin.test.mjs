@@ -6,7 +6,6 @@ import {
   newToken,
   isToken,
   hashToken,
-  sameEmail,
   NAME_MAX,
 } from '../src/utils/emailLogin.js'
 
@@ -75,12 +74,4 @@ test('hashToken is SHA-256 in hex', async () => {
     'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
   )
   assert.notEqual(await hashToken('abd'), await hashToken('abc'))
-})
-
-test('sameEmail matches the account address however it is typed', () => {
-  assert.ok(sameEmail('  Ana@Example.com ', 'ana@example.com'))
-  assert.ok(sameEmail('ana@example.com', 'Ana@Example.COM'))
-  assert.ok(!sameEmail('ana@example.org', 'ana@example.com'))
-  assert.ok(!sameEmail('', 'ana@example.com'))
-  assert.ok(!sameEmail(null, 'ana@example.com'))
 })
