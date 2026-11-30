@@ -42,30 +42,6 @@ export const MAILS = {
     action: 'Sign in to Mambruk',
     outro: `${EXPIRES} If you did not ask for this, you can ignore this email.`,
   },
-  // From /settings, to the new address. It is not confirmed yet, so these two
-  // greet no one by name.
-  emailChange: {
-    subject: 'Confirm your new email for Mambruk',
-    intro: 'Open this link to use this address for your Mambruk account.',
-    action: 'Confirm new email',
-    outro: `${EXPIRES} If you did not ask for this, you can ignore this email and nothing changes.`,
-  },
-  emailInUse: {
-    subject: 'This address already has a Mambruk account',
-    intro:
-      'Someone asked to move a Mambruk account to this address, but another account already uses it, so nothing changed. You can sign in to that account here.',
-    action: 'Sign in to Mambruk',
-    outro: 'If it was not you, you can ignore this email.',
-  },
-  // To the old address once the change is done.
-  emailChanged: {
-    subject: 'Your Mambruk email address changed',
-    intro:
-      'The email address on your Mambruk account was just changed. From now on, you sign in with the new address.',
-    action: 'Contact us',
-    outro:
-      'If you made this change, there is nothing to do. If you did not, contact us right away.',
-  },
 } satisfies Record<string, Mail>
 
 export function canSendMail() {

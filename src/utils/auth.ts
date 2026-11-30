@@ -43,18 +43,13 @@ function cookie(name: string, value: string, maxAge: number, url: URL) {
   return parts.join('; ')
 }
 
-// What an emailed link does. A token spends for its own purpose and no other.
-type Purpose = 'signin' | 'email_change'
-
-// createLoginToken stores a new token for the address and returns it, or null
-// when the address already holds LINKS_PER_EMAIL live links. name is for an
-// account a sign-in link creates. userId makes it an email change link, with
-// email as the new address.
+// createLoginToken stores a new sign-in token for the address and returns it,
+// or null when the address already holds LINKS_PER_EMAIL live links. name is
+// for an account the link creates.
 export async function createLoginToken(
   db: D1Database,
   email: string,
-  name: string | null,
-  userId: string | null = null
+  name: string | null
 ) {
   const now = Date.now()
   await db
@@ -69,21 +64,12 @@ export async function createLoginToken(
   if ((live?.count ?? 0) >= LINKS_PER_EMAIL) return null
 
   const token = newToken()
-  const purpose: Purpose = userId ? 'email_change' : 'signin'
   await db
     .prepare(
-      `INSERT INTO login_tokens
-         (token_hash, email, name, expires_at, purpose, user_id)
-       VALUES (?, ?, ?, ?, ?, ?)`
+      `INSERT INTO login_tokens (token_hash, email, name, expires_at)
+       VALUES (?, ?, ?, ?)`
     )
-    .bind(
-      await hashToken(token),
-      email,
-      name,
-      now + TOKEN_MINUTES * 60 * 1000,
-      purpose,
-      userId
-    )
+    .bind(await hashToken(token), email, name, now + TOKEN_MINUTES * 60 * 1000)
     .run()
   return token
 }
@@ -97,24 +83,19 @@ export async function dropLoginToken(db: D1Database, token: string) {
     .run()
 }
 
-// spendLoginToken marks an unused, unexpired token of that purpose as used and
-// returns its email, name and user. One UPDATE, so two clicks on the same link
-// cannot both go through.
-export async function spendLoginToken(
-  db: D1Database,
-  token: string,
-  purpose: Purpose = 'signin'
-) {
+// spendLoginToken marks an unused, unexpired token as used and returns its
+// email and name. One UPDATE, so two clicks on the same link cannot both sign
+// in.
+export async function spendLoginToken(db: D1Database, token: string) {
   const now = Date.now()
   return db
     .prepare(
       `UPDATE login_tokens SET used_at = ?
-       WHERE token_hash = ? AND purpose = ? AND used_at IS NULL
-         AND expires_at > ?
-       RETURNING email, name, user_id`
+       WHERE token_hash = ? AND used_at IS NULL AND expires_at > ?
+       RETURNING email, name`
     )
-    .bind(now, await hashToken(token), purpose, now)
-    .first<{ email: string; name: string | null; user_id: string | null }>()
+    .bind(now, await hashToken(token), now)
+    .first<{ email: string; name: string | null }>()
 }
 
 // findUser returns the account for the address. Accounts from the OAuth days
@@ -163,22 +144,19 @@ export async function createSession(context: APIContext, userId: string) {
   )
 }
 
-// currentSessionId reads the session id from the signed cookie, or null.
-export async function currentSessionId(context: APIContext) {
-  const raw = readCookie(context.request.headers.get('cookie'), SESSION_COOKIE)
-  if (!raw) return null
-  try {
-    return await unseal(raw, secret())
-  } catch {
-    return null // AUTH_SECRET not set
-  }
-}
-
 export async function getUser(context: APIContext): Promise<User | null> {
   const db = env.DB
   if (!db) return null
 
-  const sessionId = await currentSessionId(context)
+  const raw = readCookie(context.request.headers.get('cookie'), SESSION_COOKIE)
+  if (!raw) return null
+
+  let sessionId: string | null = null
+  try {
+    sessionId = await unseal(raw, secret())
+  } catch {
+    return null // AUTH_SECRET not set
+  }
   if (!sessionId) return null
 
   // A DB error here would 500 the page for anyone holding a cookie.
@@ -208,34 +186,13 @@ export async function getUser(context: APIContext): Promise<User | null> {
 
 export async function destroySession(context: APIContext) {
   const db = env.DB
-  const id = await currentSessionId(context)
-  if (db && id) {
+  const raw = readCookie(context.request.headers.get('cookie'), SESSION_COOKIE)
+  if (db && raw) {
     try {
-      await db.prepare('DELETE FROM sessions WHERE id = ?').bind(id).run()
+      const id = await unseal(raw, secret())
+      if (id)
+        await db.prepare('DELETE FROM sessions WHERE id = ?').bind(id).run()
     } catch {}
   }
   return cookie(SESSION_COOKIE, '', 0, context.url)
-}
-
-// endSessions signs the user out everywhere but the session in keep, or
-// everywhere when keep is null.
-export async function endSessions(
-  db: D1Database,
-  userId: string,
-  keep: string | null
-) {
-  await db
-    .prepare('DELETE FROM sessions WHERE user_id = ? AND id IS NOT ?')
-    .bind(userId, keep)
-    .run()
-}
-
-export async function countSessions(db: D1Database, userId: string) {
-  const row = await db
-    .prepare(
-      'SELECT COUNT(*) AS count FROM sessions WHERE user_id = ? AND expires_at > ?'
-    )
-    .bind(userId, Date.now())
-    .first<{ count: number }>()
-  return row?.count ?? 0
 }

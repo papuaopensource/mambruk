@@ -30,8 +30,6 @@ src/pages/
   login/verify.astro         landing page of the emailed sign-in link
   signup.astro               get started, asks for a name and an email
   dashboard/index.astro      dashboard, needs a session
-  settings/index.astro       account settings, needs a session
-  settings/email.astro       landing page of the email change link
   app.ts                     legacy /app, 301 to /dashboard
   robots.txt.ts              crawler rules, prerendered
   sitemap.xml.ts             text pages and published bio pages
@@ -40,16 +38,11 @@ src/pages/
   api/pages.ts               claim and edit a bio page
   api/page-links.ts          links on a bio page
   api/auth/                  send the sign-in email, spend its token, logout
-  api/account/               name, photo, email change, sessions, delete,
-                             export
 src/utils/
   redirect.ts                shared redirect logic
   code.js                    code shape and generation
   session.js                 HMAC-signed session cookie
   auth.ts                    sign-in tokens, sessions, user lookup
-  account.ts                 email change, deletion and export queries
-  deletion.js                what deleting an account removes, in order
-  formErrors.ts              wording of the ?error= codes
   emailLogin.js              email, name and token shapes, token hash
   mail.ts                    sign-in emails through Resend
   theme.js                   bio page themes and colors

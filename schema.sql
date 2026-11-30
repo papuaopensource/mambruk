@@ -37,18 +37,14 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 
--- Emailed links. token_hash is the SHA-256 of the token in the link. A sign-in
--- link has purpose 'signin', and name is from the sign-up form for an account
--- the link creates. An email change link has purpose 'email_change', email is
--- the new address and user_id the account that asked.
+-- Sign-in links. token_hash is the SHA-256 of the token in the emailed link,
+-- name is from the sign-up form for an account the link creates.
 CREATE TABLE IF NOT EXISTS login_tokens (
   token_hash TEXT PRIMARY KEY,
   email TEXT NOT NULL,
   name TEXT,
   expires_at INTEGER NOT NULL,
-  used_at INTEGER,
-  purpose TEXT NOT NULL DEFAULT 'signin',
-  user_id TEXT REFERENCES users(id) ON DELETE CASCADE
+  used_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_login_tokens_email ON login_tokens(email);
 
@@ -75,13 +71,6 @@ CREATE TABLE IF NOT EXISTS page_links (
   position INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_page_links_handle ON page_links(handle, position);
-
--- Handles of deleted accounts. Nobody can claim them again, so links already
--- shared under /@handle never open someone else's page.
-CREATE TABLE IF NOT EXISTS retired_handles (
-  handle TEXT PRIMARY KEY,
-  retired_at INTEGER NOT NULL
-);
 
 -- Seed Papua Open Source
 INSERT OR REPLACE INTO pages (handle, title, tagline, avatar_url, theme)
