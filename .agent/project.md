@@ -10,6 +10,10 @@ Mambruk is a URL shortener and link-in-bio pages, run by Papua Open Source at
 - Cloudflare Workers, D1 (`DB`) for data, KV (`RATE_LIMITER`) for rate limiting
 - Tailwind CSS 4 through `@tailwindcss/vite`, theme in `src/styles/global.css`
 - TypeScript strict; plain `.js` for logic that tests import
+- `tsc` reads `.astro` files through `@astrojs/ts-content-mapper`, which needs
+  TypeScript 7.1 or later. The mapper runs code from `node_modules`, so
+  `pnpm check` passes `--runExternalCode`. `astro check` does not run on
+  TypeScript 7.
 - `pnpm` 9, Node 22.23.4+
 
 ## Repository Layout
@@ -74,7 +78,7 @@ EMAIL_FROM             optional sender, Mambruk <no-reply@mambr.uk> when empty
 pnpm install
 pnpm dev                 # astro dev with local D1 and KV in .wrangler/state
 pnpm test                # node --test test/*.test.mjs
-pnpm check               # astro check, types in .ts and .astro
+pnpm check               # astro sync, then tsc on .ts and .astro
 pnpm build
 pnpm preview             # astro preview, the built Worker in workerd
 pnpm format              # prettier --write
