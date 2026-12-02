@@ -29,3 +29,9 @@ updates:
     target-branch: 'staging'
     schedule:
       interval: 'monthly'
+    # One pull request for all actions, so CodeQL's init and analyze steps move
+    # to a new version together.
+    groups:
+      actions:
+        patterns:
+          - '*'
