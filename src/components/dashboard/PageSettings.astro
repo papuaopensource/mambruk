@@ -3,18 +3,30 @@
 import UiIcon from '@/components/UiIcon.astro'
 import { THEMES, TOKENS, resolveTheme } from '@/utils/theme.js'
 import { HOST as host } from '@/utils/site'
+import { FORM_ERRORS } from '@/utils/formErrors'
 
 export interface Props {
   page: {
     handle: string
     title: string
     tagline: string | null
+    avatar_url: string | null
     theme: string
     colors: string | null
   } | null
 }
 
 const { page } = Astro.props
+
+const error = Astro.url.searchParams.get('error') ?? ''
+const done = Astro.url.searchParams.get('done')
+const photoMessage = error.startsWith('photo_')
+  ? FORM_ERRORS[error]
+  : done === 'photo'
+    ? 'Photo saved.'
+    : done === 'photo_removed'
+      ? 'Photo removed.'
+      : null
 
 // What the colour inputs show, this page's preset plus its overrides.
 const colors = resolveTheme(page?.theme ?? 'noir', page?.colors ?? null)
@@ -35,149 +47,212 @@ const TOKEN_LABELS: Record<string, string> = {
     page && 'lg:grid-cols-[minmax(0,1fr)_300px]',
   ]}
 >
-  <form id="pageForm" method="POST" action="/api/pages" class="card">
-    <header class="border-b border-neutral-100 px-5 py-4">
-      <h2 class="text-sm font-semibold">Bio page</h2>
-      <p class="mt-0.5 text-sm text-neutral-500">
-        Your page's handle, title and look.
-      </p>
-    </header>
+  <div class="flex flex-col gap-6">
+    <form id="pageForm" method="POST" action="/api/pages" class="card">
+      <header class="border-b border-neutral-100 px-5 py-4">
+        <h2 class="text-sm font-semibold">Bio page</h2>
+        <p class="mt-0.5 text-sm text-neutral-500">
+          Your page's handle, title and look.
+        </p>
+      </header>
 
-    <div class="flex flex-col gap-6 p-5">
-      <div class="grid gap-4 sm:grid-cols-2">
-        <label class="block sm:col-span-2">
-          <span class="field-label">Handle</span>
-          <span class="flex">
-            <span class="field-addon">{host}/@</span>
+      <div class="flex flex-col gap-6 p-5">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block sm:col-span-2">
+            <span class="field-label">Handle</span>
+            <span class="flex">
+              <span class="field-addon">{host}/@</span>
+              <input
+                name="handle"
+                value={page?.handle}
+                readonly={!!page}
+                required
+                placeholder="your-handle"
+                class="field rounded-l-none"
+              />
+            </span>
+          </label>
+          <label class="block">
+            <span class="field-label">Title</span>
             <input
-              name="handle"
-              value={page?.handle}
-              readonly={!!page}
+              name="title"
+              value={page?.title}
               required
-              placeholder="your-handle"
-              class="field rounded-l-none"
+              placeholder="Your name or your community"
+              class="field"
             />
-          </span>
-        </label>
-        <label class="block">
-          <span class="field-label">Title</span>
+          </label>
+          <label class="block">
+            <span class="field-label">
+              Tagline <span class="font-normal text-neutral-400">Optional</span>
+            </span>
+            <input
+              name="tagline"
+              value={page?.tagline ?? ''}
+              placeholder="One line about this page"
+              class="field"
+            />
+          </label>
+        </div>
+
+        <fieldset>
+          <legend class="field-label">Theme</legend>
+          <div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
+            {Object.entries(THEMES).map(([name, theme]) => <label
+              class="cursor-pointer"
+            >
+              <input
+                type="radio"
+                name="theme"
+                value={name}
+                checked={(page?.theme ?? 'noir') === name}
+                class="peer sr-only"
+              />
+              <span
+                class="block rounded-xl border border-neutral-200 p-1.5 transition peer-checked:border-neutral-900 peer-checked:ring-1 peer-checked:ring-neutral-900 peer-focus-visible:ring-4 peer-focus-visible:ring-goura-200 hover:border-neutral-300"
+              >
+                <span
+                  class="flex aspect-4/5 flex-col items-center justify-center gap-1.5 rounded-lg px-2.5"
+                  style={`background:${theme.bg}`}
+                >
+                  <span
+                    class="text-sm leading-none font-semibold"
+                    style={`color:${theme.fg}`}
+                  >
+                    Aa
+                  </span>
+                  <span
+                    class="h-2.5 w-full rounded-full"
+                    style={`background:${theme.btn_bg};border:1px solid ${theme.btn_border}`}
+                  ></span>
+                  <span
+                    class="h-2.5 w-full rounded-full"
+                    style={`background:${theme.btn_bg};border:1px solid ${theme.btn_border}`}
+                  ></span>
+                </span>
+                <span class="mt-1.5 block text-center text-xs text-neutral-600">
+                  {theme.label}
+                </span>
+              </span>
+            </label>)}
+          </div>
+        </fieldset>
+
+        <details
+          class="group rounded-xl border border-neutral-200"
+          open={!!page?.colors}
+        >
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden"
+          >
+            Pick your own colors
+            <span
+              class="flex items-center gap-2 text-xs font-normal text-neutral-500"
+            >
+              <span class="group-open:hidden">Uses theme</span>
+              <UiIcon
+                name="arrow-down"
+                class="size-3.5 transition group-open:rotate-180"
+              />
+            </span>
+          </summary>
+          <div class="border-t border-neutral-100 p-4">
+            <p class="mb-4 text-xs text-pretty text-neutral-500">
+              Colors that match the theme are not saved, so you can switch
+              themes any time.
+            </p>
+            <div class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {TOKENS.map((token) => <label
+                class="flex items-center justify-between gap-3 text-sm text-neutral-600"
+              >
+                {TOKEN_LABELS[token]}
+                <input
+                  type="color"
+                  name={token}
+                  value={colors[token]}
+                  class="h-8 w-12 cursor-pointer rounded-md border border-neutral-200 bg-white p-0.5"
+                />
+              </label>)}
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <footer
+        class="flex items-center justify-between gap-3 rounded-b-xl border-t border-neutral-100 bg-neutral-50 px-5 py-3"
+      >
+        <p class="text-xs text-neutral-500">
+          {page
+            ? 'Changes show once you save.'
+            : 'Lowercase letters, numbers and hyphens. You cannot change a handle after you claim it.'}
+        </p>
+        <button class="btn btn-primary">
+          {page ? 'Save changes' : 'Claim handle'}
+        </button>
+      </footer>
+    </form>
+
+    {page && <form
+      id="photo"
+      method="POST"
+      action="/api/pages/avatar"
+      enctype="multipart/form-data"
+      class="card scroll-mt-20"
+    >
+      <header class="border-b border-neutral-100 px-5 py-4">
+        <h2 class="text-sm font-semibold">Photo</h2>
+        <p class="mt-0.5 text-sm text-neutral-500">
+          Shown at the top of your bio page.
+        </p>
+      </header>
+      <div class="flex items-center gap-4 p-5">
+        <img
+          id="photoPreview"
+          src={page.avatar_url ?? undefined}
+          alt=""
+          hidden={!page.avatar_url}
+          class="size-16 shrink-0 rounded-full object-cover"
+        />
+        <label class="block min-w-0 flex-1">
+          <span class="field-label">Choose a photo</span>
           <input
-            name="title"
-            value={page?.title}
+            type="file"
+            name="photo"
+            accept="image/png,image/jpeg,image/webp"
             required
-            placeholder="Your name or your community"
-            class="field"
-          />
-        </label>
-        <label class="block">
-          <span class="field-label">
-            Tagline <span class="font-normal text-neutral-400">Optional</span>
-          </span>
-          <input
-            name="tagline"
-            value={page?.tagline ?? ''}
-            placeholder="One line about this page"
-            class="field"
+            class="block w-full text-sm text-neutral-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-neutral-100 file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:bg-neutral-200"
           />
         </label>
       </div>
-
-      <fieldset>
-        <legend class="field-label">Theme</legend>
-        <div class="grid grid-cols-3 gap-3 sm:grid-cols-5">
-          {Object.entries(THEMES).map(([name, theme]) => <label
-            class="cursor-pointer"
-          >
-            <input
-              type="radio"
-              name="theme"
-              value={name}
-              checked={(page?.theme ?? 'noir') === name}
-              class="peer sr-only"
-            />
-            <span
-              class="block rounded-xl border border-neutral-200 p-1.5 transition peer-checked:border-neutral-900 peer-checked:ring-1 peer-checked:ring-neutral-900 peer-focus-visible:ring-4 peer-focus-visible:ring-goura-200 hover:border-neutral-300"
-            >
-              <span
-                class="flex aspect-4/5 flex-col items-center justify-center gap-1.5 rounded-lg px-2.5"
-                style={`background:${theme.bg}`}
-              >
-                <span
-                  class="text-sm leading-none font-semibold"
-                  style={`color:${theme.fg}`}
-                >
-                  Aa
-                </span>
-                <span
-                  class="h-2.5 w-full rounded-full"
-                  style={`background:${theme.btn_bg};border:1px solid ${theme.btn_border}`}
-                ></span>
-                <span
-                  class="h-2.5 w-full rounded-full"
-                  style={`background:${theme.btn_bg};border:1px solid ${theme.btn_border}`}
-                ></span>
-              </span>
-              <span class="mt-1.5 block text-center text-xs text-neutral-600">
-                {theme.label}
-              </span>
-            </span>
-          </label>)}
-        </div>
-      </fieldset>
-
-      <details
-        class="group rounded-xl border border-neutral-200"
-        open={!!page?.colors}
+      {photoMessage && <p
+        role="status"
+        class:list={[
+          'px-5 pb-4 text-sm',
+          error ? 'text-red-600' : 'text-neutral-600',
+        ]}
       >
-        <summary
-          class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden"
-        >
-          Pick your own colors
-          <span
-            class="flex items-center gap-2 text-xs font-normal text-neutral-500"
+        {photoMessage}
+      </p>}
+      <footer
+        class="flex flex-wrap items-center justify-between gap-3 rounded-b-xl border-t border-neutral-100 bg-neutral-50 px-5 py-3"
+      >
+        <p class="text-xs text-neutral-500">
+          PNG, JPEG or WebP, up to 1 MB. Cropped to a square.
+        </p>
+        <div class="flex gap-2">
+          {page.avatar_url && <button
+            name="intent"
+            value="remove"
+            formnovalidate
+            class="btn btn-secondary"
           >
-            <span class="group-open:hidden">Uses theme</span>
-            <UiIcon
-              name="arrow-down"
-              class="size-3.5 transition group-open:rotate-180"
-            />
-          </span>
-        </summary>
-        <div class="border-t border-neutral-100 p-4">
-          <p class="mb-4 text-xs text-pretty text-neutral-500">
-            Colors that match the theme are not saved, so you can switch themes
-            any time.
-          </p>
-          <div class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {TOKENS.map((token) => <label
-              class="flex items-center justify-between gap-3 text-sm text-neutral-600"
-            >
-              {TOKEN_LABELS[token]}
-              <input
-                type="color"
-                name={token}
-                value={colors[token]}
-                class="h-8 w-12 cursor-pointer rounded-md border border-neutral-200 bg-white p-0.5"
-              />
-            </label>)}
-          </div>
+            Remove photo
+          </button>}
+          <button class="btn btn-primary">Upload</button>
         </div>
-      </details>
-    </div>
-
-    <footer
-      class="flex items-center justify-between gap-3 rounded-b-xl border-t border-neutral-100 bg-neutral-50 px-5 py-3"
-    >
-      <p class="text-xs text-neutral-500">
-        {page
-          ? 'Changes show once you save.'
-          : 'Lowercase letters, numbers and hyphens. You cannot change a handle after you claim it.'}
-      </p>
-      <button class="btn btn-primary">
-        {page ? 'Save changes' : 'Claim handle'}
-      </button>
-    </footer>
-  </form>
+      </footer>
+    </form>}
+  </div>
 
   {page && <aside class="card p-4 lg:sticky lg:top-20">
     <div class="flex items-center justify-between">
@@ -213,6 +288,51 @@ const TOKEN_LABELS: Record<string, string> = {
 
 <script>
   import { THEMES, TOKENS } from '@/utils/theme.js'
+
+  // The photo is cropped to a 400×400 WebP before upload, which drops EXIF.
+  const photo = document.querySelector<HTMLInputElement>(
+    '#photo input[type=file]'
+  )
+  const photoPreview = document.getElementById(
+    'photoPreview'
+  ) as HTMLImageElement | null
+  photo?.addEventListener('change', async () => {
+    const file = photo.files?.[0]
+    if (!file) return
+    try {
+      const image = await createImageBitmap(file)
+      const side = Math.min(image.width, image.height)
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = 400
+      canvas
+        .getContext('2d')
+        ?.drawImage(
+          image,
+          (image.width - side) / 2,
+          (image.height - side) / 2,
+          side,
+          side,
+          0,
+          0,
+          400,
+          400
+        )
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, 'image/webp', 0.85)
+      )
+      if (!blob) return
+      const ext = blob.type === 'image/webp' ? 'webp' : 'png'
+      const files = new DataTransfer()
+      files.items.add(new File([blob], `photo.${ext}`, { type: blob.type }))
+      photo.files = files.files
+      if (photoPreview) {
+        photoPreview.src = URL.createObjectURL(blob)
+        photoPreview.hidden = false
+      }
+    } catch {
+      // Undecodable images upload unchanged, and the server validates the bytes.
+    }
+  })
 
   const form = document.getElementById('pageForm') as HTMLFormElement | null
   const frame = document.getElementById('preview') as HTMLIFrameElement | null
