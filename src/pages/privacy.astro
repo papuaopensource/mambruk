@@ -39,7 +39,9 @@ export const prerender = false
       When you make an account, we keep your name and email address. The email
       recognizes your account when you sign in, and the dashboard shows your
       name. Accounts made with GitHub or Google before email sign-in also keep
-      the account ID at that service and the address of the profile photo.
+      the account ID at that service and the address of the profile photo, which
+      you can remove in Settings. When you change your email address there, we
+      send a note to the old address.
     </p>
     <h3>Bio page</h3>
     <p>
@@ -61,7 +63,8 @@ export const prerender = false
       Each sign-in link is stored as a hash together with your email address,
       and for a new account the name you gave. It works once and expires after
       15 minutes. Expired links are deleted the next time anyone asks for a
-      link.
+      link. A link to change your email address is stored the same way, with the
+      new address and your account ID.
     </p>
     <p>
       To limit requests, your IP address is used as a counter key in Cloudflare
@@ -93,14 +96,20 @@ export const prerender = false
     <p>
       Links, accounts and bio pages are kept until they are deleted. A sign-in
       session ends 30 days after it was last extended, and 90 days after you
-      signed in at the latest. An ended session cannot be used again.
+      signed in at the latest. An ended session cannot be used again. When an
+      account is deleted, we keep its handle and nothing else, so nobody can
+      claim it again.
     </p>
 
     <h2>Deleting data</h2>
     <p>
-      You can delete bio page buttons and aliases yourself in the dashboard. To
-      delete your account, bio page or other short links, contact us through the
-      <a href="/contact">Contact</a> page and name the handle or link.
+      You can delete your whole account yourself in
+      <a href="/settings">Settings</a>. That deletes your account, sessions, bio
+      page, its buttons, your aliases and your short links at once. Settings can
+      also download your data as a JSON file first. Bio page buttons and aliases
+      can be deleted one at a time in the dashboard. To delete a single short
+      link, contact us through the <a href="/contact">Contact</a> page and name
+      the link.
     </p>
 
     <h2>Changes</h2>

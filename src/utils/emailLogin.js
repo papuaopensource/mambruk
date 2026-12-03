@@ -18,6 +18,13 @@ export function normalizeEmail(value) {
   return email.length <= 254 && EMAIL_RE.test(email) ? email : null
 }
 
+// sameEmail tells whether a typed address is the account's, ignoring case and
+// spaces around it.
+/** @param {unknown} typed @param {string} email */
+export function sameEmail(typed, email) {
+  return normalizeEmail(typed) === email.trim().toLowerCase()
+}
+
 // normalizeName collapses whitespace and returns the name, or null when it is
 // empty or longer than NAME_MAX.
 /** @param {unknown} value @returns {string | null} */
