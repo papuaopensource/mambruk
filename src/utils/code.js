@@ -40,6 +40,7 @@ const RESERVED = new Set([
   'new',
   'static',
   'assets',
+  'avatars',
   'r',
 ])
 

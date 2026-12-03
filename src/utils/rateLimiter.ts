@@ -94,6 +94,13 @@ export const RATE_LIMITS = {
     windowMs: 15 * 60 * 1000,
     maxRequests: 10,
   }),
+
+  // Per user, for bio page photo uploads and removals.
+  PHOTO_UPLOADS: new RateLimiter({
+    name: 'photo',
+    windowMs: 60 * 60 * 1000,
+    maxRequests: 20,
+  }),
 }
 
 // getClientIP prefers Cloudflare's header. 'unknown' shares one bucket.
