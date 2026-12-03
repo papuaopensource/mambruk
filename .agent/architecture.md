@@ -71,6 +71,12 @@ spends the token in one `UPDATE`, finds or creates the user by email, writes a
 the user to `/dashboard`. A failure goes back to the form with `?error={code}`,
 and `AuthPage.astro` words the known codes.
 
+A session rolls. `getUser` pushes a session past half of its 30 days to 30 days
+from now, never past 90 days from `created_at`, and sends the same cookie with
+the new `Max-Age` through `context.cookies`. The rule is `renewedExpiry` in
+`session.js`. A component renders after the headers went out, so `SiteHeader`
+calls `getUser` with `renew: false`.
+
 Ownership lives in `pages.user_id`. Every write under a handle checks it.
 
 ## Adding A Route

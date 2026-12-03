@@ -1,6 +1,31 @@
-// Signed session cookie. Plain JS so node --test can import it directly.
+// Signed session cookie and how long a session lives. Plain JS so node --test
+// can import it directly.
 
 const encoder = new TextEncoder()
+
+export const SESSION_DAYS = 30
+// The hard limit from sign-in, however often the session is used.
+export const SESSION_MAX_DAYS = 90
+const DAY_MS = 24 * 60 * 60 * 1000
+
+// renewedExpiry gives a session in use its new expiry, or null to leave it as
+// it is. It renews past half of its life, to SESSION_DAYS from now and never
+// past SESSION_MAX_DAYS from sign-in. Waiting for the halfway point keeps it to
+// about one write per session every two weeks.
+/**
+ * @param {number} createdAt
+ * @param {number} expiresAt
+ * @param {number} now
+ * @returns {number | null}
+ */
+export function renewedExpiry(createdAt, expiresAt, now) {
+  if (now < expiresAt - (SESSION_DAYS / 2) * DAY_MS) return null
+  const renewed = Math.min(
+    now + SESSION_DAYS * DAY_MS,
+    createdAt + SESSION_MAX_DAYS * DAY_MS
+  )
+  return renewed > expiresAt ? renewed : null
+}
 
 export function base64url(bytes) {
   let binary = ''

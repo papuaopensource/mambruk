@@ -9,7 +9,9 @@ export interface Props {
 
 // undefined means the page did not look the user up, so look here.
 const user =
-  Astro.props.user === undefined ? await getUser(Astro) : Astro.props.user
+  Astro.props.user === undefined
+    ? await getUser(Astro, { renew: false })
+    : Astro.props.user
 const actions = (
   user
     ? [{ label: 'Dashboard', href: '/dashboard', style: 'btn-primary' }]
