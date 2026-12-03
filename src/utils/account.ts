@@ -2,6 +2,7 @@
 // export.
 import { findUser } from './auth'
 import { deletionStatements } from './deletion.js'
+import { avatarKey } from './avatar.js'
 
 // changeEmail moves the account to its confirmed new address. It returns the
 // old address and the name, 'taken' when another account has the address by
@@ -40,17 +41,25 @@ export async function changeEmail(
 // retires the handle.
 export async function deleteAccount(
   db: D1Database,
-  user: { id: string; email: string }
+  user: { id: string; email: string },
+  avatars: R2Bucket | undefined
 ) {
   const page = await db
-    .prepare('SELECT handle FROM pages WHERE user_id = ?')
+    .prepare('SELECT handle, avatar_url FROM pages WHERE user_id = ?')
     .bind(user.id)
-    .first<{ handle: string }>()
+    .first<{ handle: string; avatar_url: string | null }>()
   await db.batch(
     deletionStatements(user, page?.handle ?? null, Date.now()).map(
       ([sql, ...params]) => db.prepare(sql).bind(...params)
     )
   )
+  // The bio page photo leaves R2 after the batch.
+  const photo = avatarKey(page?.avatar_url)
+  if (photo) {
+    await avatars?.delete(photo).catch((error: unknown) => {
+      console.error('Failed to delete photo:', error)
+    })
+  }
 }
 
 // exportAccount gathers what Mambruk keeps for the user, for a JSON download.
