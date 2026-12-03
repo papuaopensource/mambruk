@@ -6,7 +6,7 @@ D1 database `mambruk-db`, binding `DB`.
 | ----------------- | --------------------------------------------------------------------------- |
 | `links`           | short links; `handle` is empty for root codes, unique per `(handle, code)`  |
 | `users`           | one row per account, found by email; `provider` is `email` for new ones     |
-| `sessions`        | session id, user, expiry                                                    |
+| `sessions`        | session id, user, expiry, and `created_at`, the sign-in time                |
 | `login_tokens`    | SHA-256 of each emailed link's token, its email, name, expiry and use;      |
 |                   | `purpose` is `signin` or `email_change`, `user_id` the account for a change |
 | `pages`           | bio pages; `user_id` owns the handle                                        |

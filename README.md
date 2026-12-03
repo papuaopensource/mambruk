@@ -22,27 +22,35 @@ Every feature is free, and there are no ads.
 
 ## Features
 
-- Shorten any URL, no account needed
-- Custom short links for signed-in users, listed in the dashboard
-- A short countdown page that shows where an anonymous link goes before it
-  opens
-- Bio pages with sections, icons and descriptions per link
-- Themes and custom colors for bio pages
-- Aliases under a handle, such as `mambr.uk/@{handle}/{alias}`
-- Sign in with a one-time link sent by email
-- Click counts per short link
-- Rate limiting and URL checks against nested shorteners and unsafe targets
+**Short links**
+
+- Shorten any URL without an account.
+- Sign in to pick your own code and manage your links from the dashboard.
+- See how many times each link was opened.
+- Links made without an account open after a short page that shows where they go.
+
+**Bio pages**
+
+- One page at `mambr.uk/@handle`, with sections, icons and a description per link.
+- Pick a theme or set your own colors.
+- Short aliases under your handle, such as `mambr.uk/@handle/alias`.
+
+**Sign-in and safety**
+
+- Sign in with a one-time link sent by email, no password needed.
+- Rate limits, and checks that refuse unsafe targets and links to other shorteners.
 
 ## Stack
 
-- Astro 7 + TypeScript, server rendered with `@astrojs/cloudflare`
-- Cloudflare Workers for hosting
-- Cloudflare D1 (SQLite) database
-- Cloudflare KV for rate limiting
-- Tailwind CSS v4
-- Resend for the sign-in emails
-- Wrangler for local development and deploys
-- pnpm as package manager
+| Part        | Uses                                                               |
+| ----------- | ------------------------------------------------------------------ |
+| Framework   | Astro 7 and TypeScript, server rendered with `@astrojs/cloudflare` |
+| Styling     | Tailwind CSS 4                                                     |
+| Hosting     | Cloudflare Workers                                                 |
+| Database    | Cloudflare D1 (SQLite)                                             |
+| Rate limits | Cloudflare KV                                                      |
+| Email       | Resend                                                             |
+| Tooling     | Wrangler and pnpm                                                  |
 
 ## Getting Started
 

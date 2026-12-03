@@ -1,10 +1,15 @@
 import type { APIContext } from 'astro'
 import { env as workerEnv } from 'cloudflare:workers'
-import { seal, unseal, readCookie } from './session.js'
+import {
+  SESSION_DAYS,
+  readCookie,
+  renewedExpiry,
+  seal,
+  unseal,
+} from './session.js'
 import { TOKEN_MINUTES, hashToken, newToken } from './emailLogin.js'
 
 export const SESSION_COOKIE = 'mambruk_session'
-const SESSION_DAYS = 30
 // Live sign-in links one address may hold at a time.
 const LINKS_PER_EMAIL = 3
 
@@ -150,10 +155,12 @@ export async function findOrCreateUser(
 export async function createSession(context: APIContext, userId: string) {
   const db = env.DB!
   const id = crypto.randomUUID()
-  const expires = Date.now() + SESSION_DAYS * 86400 * 1000
+  const now = Date.now()
   await db
-    .prepare('INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)')
-    .bind(id, userId, expires)
+    .prepare(
+      'INSERT INTO sessions (id, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)'
+    )
+    .bind(id, userId, now + SESSION_DAYS * 86400 * 1000, now)
     .run()
   return cookie(
     SESSION_COOKIE,
@@ -174,7 +181,15 @@ export async function currentSessionId(context: APIContext) {
   }
 }
 
-export async function getUser(context: APIContext): Promise<User | null> {
+type Session = { expires_at: number; created_at: number }
+
+// getUser reads the signed-in user and renews a session in use, see
+// renewedExpiry in session.js. A component renders after the response headers
+// went out, so it passes renew false, since its cookie would never arrive.
+export async function getUser(
+  context: APIContext,
+  { renew = true } = {}
+): Promise<User | null> {
   const db = env.DB
   if (!db) return null
 
@@ -182,28 +197,61 @@ export async function getUser(context: APIContext): Promise<User | null> {
   if (!sessionId) return null
 
   // A DB error here would 500 the page for anyone holding a cookie.
-  let row: (User & { expires_at: number }) | null = null
+  let row: (User & Session) | null = null
   try {
     row = await db
       .prepare(
-        `SELECT u.id, u.email, u.name, u.avatar_url, u.plan, s.expires_at
+        `SELECT u.id, u.email, u.name, u.avatar_url, u.plan, s.expires_at,
+           s.created_at
          FROM sessions s JOIN users u ON u.id = s.user_id
          WHERE s.id = ?`
       )
       .bind(sessionId)
-      .first<User & { expires_at: number }>()
+      .first<User & Session>()
   } catch (error) {
     console.error('Failed to read session:', error)
     return null
   }
 
   if (!row) return null
-  if (row.expires_at < Date.now()) {
+  const now = Date.now()
+  if (row.expires_at < now) {
     await db.prepare('DELETE FROM sessions WHERE id = ?').bind(sessionId).run()
     return null
   }
-  const { expires_at: _drop, ...user } = row
+  if (renew) await renewSession(context, db, sessionId, row, now)
+  const { expires_at: _expires, created_at: _created, ...user } = row
   return user
+}
+
+// renewSession moves the session's expiry and sends the same cookie with the
+// new Max-Age. Sealing is deterministic, so the cookie value stays the same. A
+// failure leaves the session as it was.
+async function renewSession(
+  context: APIContext,
+  db: D1Database,
+  id: string,
+  session: Session,
+  now: number
+) {
+  const expiresAt = renewedExpiry(session.created_at, session.expires_at, now)
+  if (!expiresAt) return
+  try {
+    await db
+      .prepare('UPDATE sessions SET expires_at = ? WHERE id = ?')
+      .bind(expiresAt, id)
+      .run()
+    // The attributes of cookie() above
+    context.cookies.set(SESSION_COOKIE, await seal(id, secret()), {
+      path: '/',
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: context.url.protocol === 'https:',
+      maxAge: Math.floor((expiresAt - now) / 1000),
+    })
+  } catch (error) {
+    console.error('Failed to renew session:', error)
+  }
 }
 
 export async function destroySession(context: APIContext) {
