@@ -7,6 +7,7 @@
 /r/{code}            legacy alias of /{code}, kept so old links work
 /@{handle}           bio page
 /@{handle}/{alias}   short link owned by a handle
+/avatars/{handle}/*  bio page photos from R2, cached for a year
 /api/*               JSON API
 /login               sign in, 302 to /dashboard when signed in
 /login/verify        landing page of the emailed sign-in link
@@ -103,6 +104,17 @@ and `AuthPage.astro` word the error codes from `FORM_ERRORS` in
   links shared under `/@handle` never open someone else's page.
 - **Export.** `GET /api/account/export` downloads the account, page, buttons,
   aliases and links as JSON.
+
+## Bio Page Photos
+
+The dashboard crops the photo to a 400×400 WebP in the browser, which drops
+EXIF, and posts it to `/api/pages/avatar`. The route checks the owner, a rate
+limit per user, at most 1 MB, and PNG, JPEG or WebP by the first bytes with
+`photoType` in `avatar.js`. The file goes to the `AVATARS` R2 bucket under a
+new path per upload, `pages.avatar_url` points to it, and the old file is
+deleted. `intent=remove` clears the photo. Deleting the account deletes the
+photo too. Paths outside `/avatars/`, such as the seeded files in `/assets`,
+never touch R2.
 
 ## Adding A Route
 

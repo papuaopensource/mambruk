@@ -7,7 +7,7 @@ export const prerender = false
 <InfoPage
   title="Privacy Policy"
   intro="What data Mambruk keeps, what for, and how to delete it."
-  updated="December 2, 2026"
+  updated="December 3, 2026"
 >
   <div class="prose-page">
     <h2>In short</h2>
@@ -49,6 +49,12 @@ export const prerender = false
       their labels, links, descriptions, sections and icons. All of this is
       public on your bio page. Mambruk lists bio pages in its sitemap, so search
       engines can find and show them.
+    </p>
+    <p>
+      If you upload a photo for your bio page, we store it in Cloudflare R2 and
+      show it on that page. The photo is cropped to a square and saved again as
+      a smaller image, which removes data inside the file such as where it was
+      taken. A new photo replaces the old one, and the old file is deleted.
     </p>
     <h3>Cookies</h3>
     <p>
@@ -94,18 +100,19 @@ export const prerender = false
 
     <h2>How long data is kept</h2>
     <p>
-      Links, accounts and bio pages are kept until they are deleted. A sign-in
-      session ends 30 days after it was last extended, and 90 days after you
-      signed in at the latest. An ended session cannot be used again. When an
-      account is deleted, we keep its handle and nothing else, so nobody can
-      claim it again.
+      Links, accounts, bio pages and their photos are kept until they are
+      deleted. A sign-in session ends 30 days after it was last extended, and 90
+      days after you signed in at the latest. An ended session cannot be used
+      again. When an account is deleted, we keep its handle and nothing else, so
+      nobody can claim it again.
     </p>
 
     <h2>Deleting data</h2>
     <p>
       You can delete your whole account yourself in
       <a href="/settings">Settings</a>. That deletes your account, sessions, bio
-      page, its buttons, your aliases and your short links at once. Settings can
+      page, its photo and buttons, your aliases and your short links at once.
+      The photo can also be removed on its own in the dashboard. Settings can
       also download your data as a JSON file first. Bio page buttons and aliases
       can be deleted one at a time in the dashboard. To delete a single short
       link, contact us through the <a href="/contact">Contact</a> page and name
