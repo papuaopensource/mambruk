@@ -107,6 +107,24 @@ export const THEMES = {
 
 export const THEME_NAMES = Object.keys(THEMES)
 
+// Styles set the shape of a bio page, apart from its colors.
+/** @type {Record<string, { label: string }>} */
+export const STYLES = {
+  classic: { label: 'Classic' },
+  brutal: { label: 'Neubrutalism' },
+  minimal: { label: 'Minimal' },
+  retro: { label: 'Retro' },
+}
+
+export const STYLE_NAMES = Object.keys(STYLES)
+
+/** @param {unknown} name */
+export function resolveStyle(name) {
+  return typeof name === 'string' && STYLE_NAMES.includes(name)
+    ? name
+    : 'classic'
+}
+
 // #rrggbb, because values go into a style attribute unescaped.
 export const HEX_RE = /^#[0-9a-f]{6}$/
 

@@ -6,6 +6,8 @@ import {
   isHexColor,
   resolveTheme,
   themeStyle,
+  resolveStyle,
+  STYLE_NAMES,
   pickOverrides,
 } from '../src/utils/theme.js'
 
@@ -71,4 +73,11 @@ test('pickOverrides keeps only what differs from the preset', () => {
   const json = pickOverrides('noir', { ...base, bg: '#000000' })
   assert.deepEqual(JSON.parse(json), { bg: '#000000' })
   assert.equal(pickOverrides('noir', { ...base, bg: 'rgb(0,0,0)' }), null)
+})
+
+test('resolveStyle keeps known styles and falls back to classic', () => {
+  for (const name of STYLE_NAMES) assert.equal(resolveStyle(name), name)
+  assert.equal(resolveStyle('brutal'), 'brutal')
+  assert.equal(resolveStyle('"><script>'), 'classic')
+  assert.equal(resolveStyle(null), 'classic')
 })
