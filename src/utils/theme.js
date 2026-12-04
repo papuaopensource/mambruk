@@ -93,6 +93,16 @@ export const THEMES = {
     btn_fg: '#f3e8ff',
     btn_border: '#6d5b8f',
   },
+  terminal: {
+    label: 'Terminal',
+    bg: '#0a0f0b',
+    surface: '#0f1712',
+    fg: '#86efac',
+    muted: '#4fb878',
+    btn_bg: '#0f1712',
+    btn_fg: '#bbf7d0',
+    btn_border: '#22c55e',
+  },
   mono: {
     label: 'Mono',
     bg: '#000000',
