@@ -32,7 +32,7 @@ Every feature is free, and there are no ads.
 **Bio pages**
 
 - One page at `mambr.uk/@handle`, with sections, icons and a description per link.
-- Pick a theme or set your own colors.
+- Upload a photo, pick a style and a theme, or set your own colors.
 - Short aliases under your handle, such as `mambr.uk/@handle/alias`.
 
 **Sign-in and safety**
@@ -49,6 +49,7 @@ Every feature is free, and there are no ads.
 | Hosting     | Cloudflare Workers                                                 |
 | Database    | Cloudflare D1 (SQLite)                                             |
 | Rate limits | Cloudflare KV                                                      |
+| Photos      | Cloudflare R2                                                      |
 | Email       | Resend                                                             |
 | Tooling     | Wrangler and pnpm                                                  |
 
