@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro'
 import { env } from 'cloudflare:workers'
 import { getUser } from '@/utils/auth'
 import { isHandle } from '@/utils/code.js'
-import { THEME_NAMES, pickOverrides } from '@/utils/theme.js'
+import { THEME_NAMES, pickOverrides, resolveStyle } from '@/utils/theme.js'
 
 // Claim a handle. One page per user for now.
 export const POST: APIRoute = async (context) => {
@@ -19,6 +19,7 @@ export const POST: APIRoute = async (context) => {
   const title = String(form.get('title') ?? '').trim()
   const tagline = String(form.get('tagline') ?? '').trim()
   const theme = String(form.get('theme') ?? 'noir').trim()
+  const style = resolveStyle(form.get('style'))
 
   if (!isHandle(handle)) {
     return json({ error: 'Handle is invalid or reserved' }, 400)
@@ -63,14 +64,15 @@ export const POST: APIRoute = async (context) => {
 
   await db
     .prepare(
-      `INSERT INTO pages (handle, user_id, title, tagline, theme, colors)
-       VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO pages (handle, user_id, title, tagline, theme, colors, style)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(handle) DO UPDATE SET title = excluded.title,
                                          tagline = excluded.tagline,
                                          theme = excluded.theme,
-                                         colors = excluded.colors`
+                                         colors = excluded.colors,
+                                         style = excluded.style`
     )
-    .bind(handle, user.id, title, tagline || null, theme, colors)
+    .bind(handle, user.id, title, tagline || null, theme, colors, style)
     .run()
 
   return context.redirect('/dashboard', 302)

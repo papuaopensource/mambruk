@@ -9,7 +9,7 @@ D1 database `mambruk-db`, binding `DB`.
 | `sessions`        | session id, user, expiry, and `created_at`, the sign-in time                |
 | `login_tokens`    | SHA-256 of each emailed link's token, its email, name, expiry and use;      |
 |                   | `purpose` is `signin` or `email_change`, `user_id` the account for a change |
-| `pages`           | bio pages; `user_id` owns the handle                                        |
+| `pages`           | bio pages; `user_id` owns the handle, `style` holds the layout style name   |
 | `page_links`      | ordered links on a bio page, grouped by `section`                           |
 | `retired_handles` | handles of deleted accounts, which nobody can claim again                   |
 

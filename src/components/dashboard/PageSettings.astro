@@ -1,7 +1,13 @@
 ---
 // Claim or edit the bio page, with a live preview of its colors.
 import UiIcon from '@/components/UiIcon.astro'
-import { THEMES, TOKENS, resolveTheme } from '@/utils/theme.js'
+import {
+  STYLES,
+  THEMES,
+  TOKENS,
+  resolveStyle,
+  resolveTheme,
+} from '@/utils/theme.js'
 import { HOST as host } from '@/utils/site'
 import { FORM_ERRORS } from '@/utils/formErrors'
 
@@ -13,6 +19,7 @@ export interface Props {
     avatar_url: string | null
     theme: string
     colors: string | null
+    style: string
   } | null
 }
 
@@ -94,6 +101,18 @@ const TOKEN_LABELS: Record<string, string> = {
             />
           </label>
         </div>
+
+        <label class="block">
+          <span class="field-label">Style</span>
+          <select name="style" class="field">
+            {Object.entries(STYLES).map(([name, { label }]) => <option
+              value={name}
+              selected={resolveStyle(page?.style) === name}
+            >
+              {label}
+            </option>)}
+          </select>
+        </label>
 
         <fieldset>
           <legend class="field-label">Theme</legend>
@@ -281,7 +300,7 @@ const TOKEN_LABELS: Record<string, string> = {
       </div>
     </div>
     <p class="mt-3 text-center text-xs text-neutral-500">
-      Colors change right away. Content changes once you save.
+      Style and colors change right away. Content changes once you save.
     </p>
   </aside>}
 </div>
@@ -342,6 +361,8 @@ const TOKEN_LABELS: Record<string, string> = {
     const paint = () => {
       const root = frame.contentDocument?.querySelector<HTMLElement>('main')
       if (!root) return
+      const style = form.querySelector('select[name="style"]')
+      if (style instanceof HTMLSelectElement) root.dataset.style = style.value
       for (const token of TOKENS) {
         const input = form.querySelector(`input[name="${token}"]`)
         if (input instanceof HTMLInputElement) {
@@ -367,7 +388,13 @@ const TOKEN_LABELS: Record<string, string> = {
 
     // Colour inputs fire input while dragging, change only at the end.
     form.addEventListener('input', paint)
-    frame.addEventListener('load', paint)
+    frame.addEventListener('load', () => {
+      paint()
+      // Links stay inert in the preview, so the frame never leaves the page.
+      frame.contentDocument?.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) event.preventDefault()
+      })
+    })
 
     // Some browsers restore form values on back-navigation.
     paint()

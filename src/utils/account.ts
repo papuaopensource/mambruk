@@ -72,7 +72,7 @@ export async function exportAccount(db: D1Database, userId: string) {
     .first()
   const page = await db
     .prepare(
-      `SELECT handle, title, tagline, avatar_url, theme, colors, published,
+      `SELECT handle, title, tagline, avatar_url, theme, colors, style, published,
          created_at
        FROM pages WHERE user_id = ?`
     )

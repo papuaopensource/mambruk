@@ -4,7 +4,7 @@ import Layout from '@/layouts/Layout.astro'
 import Icon from '@/components/Icon.astro'
 import UiIcon from '@/components/UiIcon.astro'
 import Logo from '@/components/Logo.astro'
-import { resolveTheme, themeStyle } from '@/utils/theme.js'
+import { resolveStyle, resolveTheme, themeStyle } from '@/utils/theme.js'
 
 export const prerender = false
 
@@ -18,6 +18,7 @@ type Page = {
   avatar_url: string | null
   theme: string
   colors: string | null
+  style: string
 }
 type PageLink = {
   section: string | null
@@ -33,7 +34,7 @@ let links: PageLink[] = []
 if (db && handle) {
   page = await db
     .prepare(
-      'SELECT handle, title, tagline, avatar_url, theme, colors FROM pages WHERE handle = ? AND published = 1'
+      'SELECT handle, title, tagline, avatar_url, theme, colors, style FROM pages WHERE handle = ? AND published = 1'
     )
     .bind(handle.toLowerCase())
     .first<Page>()
@@ -71,20 +72,21 @@ const style = themeStyle(resolveTheme(page.theme, page.colors))
   <main
     class="flex flex-1 justify-center bg-[var(--mb-bg)] px-4 py-10 text-[var(--mb-fg)] sm:py-16"
     style={style}
+    data-style={resolveStyle(page.style)}
   >
     <div class="w-full max-w-md">
       <div
-        class="rounded-3xl border border-[var(--mb-fg)]/10 bg-[var(--mb-surface)] px-5 py-10 sm:px-8"
+        class="mb-card rounded-3xl border border-[var(--mb-fg)]/10 bg-[var(--mb-surface)] px-5 py-10 sm:px-8"
       >
         <div class="text-center">
           {page.avatar_url && (
             <img
               src={page.avatar_url}
               alt={`${page.title} logo`}
-              class="mx-auto size-24 rounded-full object-cover ring-4 ring-[var(--mb-bg)]"
+              class="mb-avatar mx-auto size-24 rounded-full object-cover ring-4 ring-[var(--mb-bg)]"
             />
           )}
-          <h1 class="mt-5 text-xl font-semibold tracking-tight">
+          <h1 class="mb-title mt-5 text-xl font-semibold tracking-tight">
             {page.title}
           </h1>
           {page.tagline && <p
@@ -101,15 +103,15 @@ const style = themeStyle(resolveTheme(page.theme, page.colors))
             >
               {section.name}
             </p>}
-            <div class="flex flex-col gap-3">
+            <div class="mb-list flex flex-col gap-3">
               {section.links.map((link) => <a
-                class="group flex items-center gap-3 rounded-2xl border border-[var(--mb-btn_border)] bg-[var(--mb-btn_bg)] px-4 py-3.5 text-[var(--mb-btn_fg)] transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_4px_0_0_var(--mb-btn_border)] focus-visible:ring-4 focus-visible:ring-[var(--mb-btn_border)]/30 focus-visible:outline-hidden"
+                class="mb-btn group flex items-center gap-3 rounded-2xl border border-[var(--mb-btn_border)] bg-[var(--mb-btn_bg)] px-4 py-3.5 text-[var(--mb-btn_fg)] transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_4px_0_0_var(--mb-btn_border)] focus-visible:ring-4 focus-visible:ring-[var(--mb-btn_border)]/30 focus-visible:outline-hidden"
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Icon name={link.icon} />
-                <span class="min-w-0 flex-1 text-center">
+                <span class="mb-label min-w-0 flex-1 text-center">
                   <span class="block text-sm font-medium">{link.label}</span>
                   {link.description && <span
                     class="mt-0.5 block text-xs text-[var(--mb-muted)]"
@@ -137,3 +139,170 @@ const style = themeStyle(resolveTheme(page.theme, page.colors))
     </div>
   </main>
 </Layout>
+
+<style>
+  /* Neubrutalism: hard borders and offset shadows, buttons press in on click */
+  [data-style='brutal'] .mb-card {
+    border: 2px solid var(--mb-fg);
+    border-radius: 0.75rem;
+    box-shadow: 6px 6px 0 var(--mb-fg);
+  }
+  [data-style='brutal'] .mb-avatar {
+    border-radius: 0.75rem;
+    box-shadow: 0 0 0 2px var(--mb-fg);
+  }
+  [data-style='brutal'] .mb-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+  [data-style='brutal'] .mb-btn {
+    border-width: 2px;
+    border-radius: 0.5rem;
+    box-shadow: 4px 4px 0 var(--mb-btn_border);
+    font-weight: 600;
+    translate: none;
+  }
+  [data-style='brutal'] .mb-btn:hover {
+    translate: -2px -2px;
+    box-shadow: 6px 6px 0 var(--mb-btn_border);
+  }
+  [data-style='brutal'] .mb-btn:active {
+    translate: 4px 4px;
+    box-shadow: none;
+  }
+
+  /* Minimal: no card, links as rows between thin rules */
+  [data-style='minimal'] .mb-card {
+    background: transparent;
+    border-color: transparent;
+  }
+  [data-style='minimal'] .mb-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+  [data-style='minimal'] .mb-list {
+    gap: 0;
+    border-top: 1px solid color-mix(in srgb, var(--mb-fg) 15%, transparent);
+  }
+  [data-style='minimal'] .mb-btn {
+    background: transparent;
+    border-width: 0 0 1px;
+    border-color: color-mix(in srgb, var(--mb-fg) 15%, transparent);
+    border-radius: 0;
+    padding-inline: 0.25rem;
+    color: var(--mb-fg);
+    box-shadow: none;
+    translate: none;
+  }
+  [data-style='minimal'] .mb-label {
+    text-align: left;
+  }
+
+  /* Retro: monospace, square corners, links read as prompts */
+  [data-style='retro'] {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+  [data-style='retro'] .mb-card {
+    border: 1px solid var(--mb-fg);
+    border-radius: 0;
+  }
+  [data-style='retro'] .mb-avatar {
+    border-radius: 0;
+  }
+  [data-style='retro'] .mb-btn {
+    border-radius: 0;
+    translate: none;
+    box-shadow: none;
+  }
+  [data-style='retro'] .mb-btn:hover {
+    background: var(--mb-btn_fg);
+    color: var(--mb-btn_bg);
+  }
+  [data-style='retro'] .mb-btn:hover .mb-label span {
+    color: inherit;
+  }
+  [data-style='retro'] .mb-label {
+    text-align: left;
+  }
+  [data-style='retro'] .mb-label > span:first-child::before {
+    content: '> ' / '';
+  }
+
+  /* Glass: frosted card and buttons over a gradient of the theme colors */
+  [data-style='glass'] {
+    background: linear-gradient(
+      160deg,
+      var(--mb-bg),
+      color-mix(in srgb, var(--mb-btn_border) 35%, var(--mb-bg))
+    );
+  }
+  [data-style='glass'] .mb-card {
+    background: color-mix(in srgb, var(--mb-surface) 60%, transparent);
+    border-color: color-mix(in srgb, var(--mb-surface) 80%, transparent);
+    backdrop-filter: blur(16px);
+  }
+  [data-style='glass'] .mb-btn {
+    background: color-mix(in srgb, var(--mb-btn_bg) 70%, transparent);
+    border-color: color-mix(in srgb, var(--mb-btn_border) 40%, transparent);
+    translate: none;
+    box-shadow: none;
+  }
+  [data-style='glass'] .mb-btn:hover {
+    background: var(--mb-btn_bg);
+  }
+
+  /* Pill: round buttons with soft shadows, no hard lines */
+  [data-style='pill'] .mb-card {
+    border-color: transparent;
+    border-radius: 2rem;
+    box-shadow: 0 20px 50px -24px
+      color-mix(in srgb, var(--mb-fg) 35%, transparent);
+  }
+  [data-style='pill'] .mb-btn {
+    border-color: transparent;
+    border-radius: 9999px;
+    box-shadow: 0 6px 18px -10px
+      color-mix(in srgb, var(--mb-fg) 45%, transparent);
+  }
+  [data-style='pill'] .mb-btn:hover {
+    box-shadow: 0 10px 24px -10px
+      color-mix(in srgb, var(--mb-fg) 55%, transparent);
+  }
+
+  /* Paper: dotted card, buttons stuck on at a slight angle */
+  [data-style='paper'] .mb-card {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--mb-fg) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+    border-radius: 0.5rem;
+  }
+  [data-style='paper'] .mb-btn {
+    border-radius: 0.25rem;
+    box-shadow: 2px 3px 0 color-mix(in srgb, var(--mb-fg) 20%, transparent);
+    rotate: -1deg;
+    translate: none;
+  }
+  [data-style='paper'] .mb-btn:nth-child(even) {
+    rotate: 1deg;
+  }
+  [data-style='paper'] .mb-btn:hover {
+    rotate: 0deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-style='paper'] .mb-btn {
+      transition: none;
+    }
+  }
+
+  [data-style='brutal'] .mb-btn:focus-visible,
+  [data-style='retro'] .mb-btn:focus-visible,
+  [data-style='minimal'] .mb-btn:focus-visible,
+  [data-style='glass'] .mb-btn:focus-visible,
+  [data-style='pill'] .mb-btn:focus-visible,
+  [data-style='paper'] .mb-btn:focus-visible {
+    outline: 2px solid var(--mb-fg);
+    outline-offset: 3px;
+  }
+</style>

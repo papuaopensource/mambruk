@@ -1,0 +1,84 @@
+---
+// Fields of a bio page button, shared by the add and edit forms.
+import Icon from '@/components/Icon.astro'
+import { ICONS, ICON_NAMES } from '@/utils/icons.js'
+
+export interface Props {
+  link?: {
+    label: string
+    url: string
+    description: string | null
+    section: string | null
+    icon: string | null
+  }
+}
+
+const { link } = Astro.props
+const icon = link?.icon ?? ''
+---
+
+<div class="grid gap-4 sm:grid-cols-2">
+  <label class="block">
+    <span class="field-label">Label</span>
+    <input
+      name="label"
+      required
+      value={link?.label}
+      placeholder="Our Instagram"
+      class="field"
+    />
+  </label>
+  <label class="block">
+    <span class="field-label">Link</span>
+    <input
+      type="url"
+      name="url"
+      required
+      value={link?.url}
+      placeholder="https://example.com/..."
+      class="field"
+    />
+  </label>
+  <label class="block sm:col-span-2">
+    <span class="field-label">
+      Description <span class="font-normal text-neutral-400">Optional</span>
+    </span>
+    <input
+      name="description"
+      value={link?.description ?? ''}
+      placeholder="A short note under the label"
+      class="field"
+    />
+  </label>
+  <label class="block">
+    <span class="field-label">
+      Section <span class="font-normal text-neutral-400">Optional</span>
+    </span>
+    <input
+      name="section"
+      list="sections"
+      value={link?.section ?? ''}
+      placeholder="Social"
+      class="field"
+    />
+  </label>
+  <label class="block">
+    <span class="field-label">Icon</span>
+    <span class="flex">
+      <span class="field-addon text-neutral-600" data-icon-preview>
+        <span data-icon="" hidden={icon !== ''}>
+          <Icon name="link" class="size-4" />
+        </span>
+        {ICON_NAMES.map((name) => <span data-icon={name} hidden={icon !== name}>
+          <Icon name={name} class="size-4" />
+        </span>)}
+      </span>
+      <select name="icon" class="field rounded-l-none">
+        <option value="">Default</option>
+        {ICON_NAMES.map((name) => <option value={name} selected={icon === name}>
+          {ICONS[name].label}
+        </option>)}
+      </select>
+    </span>
+  </label>
+</div>
