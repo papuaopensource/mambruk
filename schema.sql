@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS pages (
   avatar_url TEXT,
   theme TEXT NOT NULL DEFAULT 'noir',
   colors TEXT,
+  style TEXT NOT NULL DEFAULT 'classic',
   published INTEGER NOT NULL DEFAULT 1,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
