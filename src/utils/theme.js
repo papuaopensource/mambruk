@@ -93,6 +93,16 @@ export const THEMES = {
     btn_fg: '#f3e8ff',
     btn_border: '#6d5b8f',
   },
+  terminal: {
+    label: 'Terminal',
+    bg: '#0a0f0b',
+    surface: '#0f1712',
+    fg: '#86efac',
+    muted: '#4fb878',
+    btn_bg: '#0f1712',
+    btn_fg: '#bbf7d0',
+    btn_border: '#22c55e',
+  },
   mono: {
     label: 'Mono',
     bg: '#000000',
@@ -106,6 +116,24 @@ export const THEMES = {
 }
 
 export const THEME_NAMES = Object.keys(THEMES)
+
+// Styles set the shape of a bio page, apart from its colors.
+/** @type {Record<string, { label: string }>} */
+export const STYLES = {
+  classic: { label: 'Classic' },
+  brutal: { label: 'Neubrutalism' },
+  minimal: { label: 'Minimal' },
+  retro: { label: 'Retro' },
+}
+
+export const STYLE_NAMES = Object.keys(STYLES)
+
+/** @param {unknown} name */
+export function resolveStyle(name) {
+  return typeof name === 'string' && STYLE_NAMES.includes(name)
+    ? name
+    : 'classic'
+}
 
 // #rrggbb, because values go into a style attribute unescaped.
 export const HEX_RE = /^#[0-9a-f]{6}$/

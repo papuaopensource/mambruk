@@ -24,6 +24,7 @@ type Page = {
   avatar_url: string | null
   theme: string
   colors: string | null
+  style: string
 }
 type Link = { code: string; url: string; clicks: number }
 type PageLink = {
@@ -51,7 +52,7 @@ if (db) {
 
   page = await db
     .prepare(
-      'SELECT handle, title, tagline, avatar_url, theme, colors FROM pages WHERE user_id = ?'
+      'SELECT handle, title, tagline, avatar_url, theme, colors, style FROM pages WHERE user_id = ?'
     )
     .bind(user.id)
     .first<Page>()
