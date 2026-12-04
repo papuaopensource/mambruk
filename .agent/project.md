@@ -7,7 +7,8 @@ Mambruk is a URL shortener and link-in-bio pages, run by Papua Open Source at
 
 - Astro 7, `output: 'server'`, adapter `@astrojs/cloudflare`, dev and preview
   in workerd
-- Cloudflare Workers, D1 (`DB`) for data, KV (`RATE_LIMITER`) for rate limiting
+- Cloudflare Workers, D1 (`DB`) for data, KV (`RATE_LIMITER`) for rate limiting,
+  R2 (`AVATARS`) for bio page photos
 - Tailwind CSS 4 through `@tailwindcss/vite`, theme in `src/styles/global.css`
 - TypeScript strict; plain `.js` for logic that tests import
 - `pnpm` 9, Node 22.23.4+
@@ -49,6 +50,7 @@ src/utils/
   auth.ts                    sign-in tokens, sessions, user lookup
   account.ts                 email change, deletion and export queries
   deletion.js                what deleting an account removes, in order
+  avatar.js                  bio page photo type, path and R2 key
   formErrors.ts              wording of the ?error= codes
   emailLogin.js              email, name and token shapes, token hash
   mail.ts                    sign-in emails through Resend
@@ -82,7 +84,7 @@ EMAIL_FROM             optional sender, Mambruk <no-reply@mambr.uk> when empty
 
 ```sh
 pnpm install
-pnpm dev                 # astro dev with local D1 and KV in .wrangler/state
+pnpm dev                 # astro dev with local D1, KV and R2 in .wrangler/state
 pnpm test                # node --test test/*.test.mjs
 pnpm check               # astro check, types in .ts and .astro
 pnpm build

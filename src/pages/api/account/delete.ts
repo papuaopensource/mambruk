@@ -17,7 +17,7 @@ export const POST: APIRoute = async (context) => {
   }
 
   try {
-    await deleteAccount(db, user)
+    await deleteAccount(db, user, env.AVATARS)
   } catch (error) {
     console.error('Failed to delete account:', error)
     return context.redirect('/settings?error=delete_failed', 302)

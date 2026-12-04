@@ -13,5 +13,10 @@ export const FORM_ERRORS: Record<string, string> = {
   email_taken:
     'That address now belongs to another account, so your email did not change.',
   confirm_mismatch: 'Type the email address of this account to delete it.',
+  photo_missing: 'Choose a photo to upload.',
+  photo_type: 'Use a PNG, JPEG or WebP image.',
+  photo_size: 'That photo is over 1 MB. Pick a smaller one.',
+  photo_failed: 'The photo could not be saved. Try again in a moment.',
+  photo_too_many: 'Too many photo changes. Try again in an hour.',
   delete_failed: 'Your account could not be deleted. Try again in a moment.',
 }
