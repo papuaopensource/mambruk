@@ -22,21 +22,9 @@ export const POST: APIRoute = async (context) => {
   const action = String(form.get('action') ?? '')
 
   if (action === 'add') {
-    const label = String(form.get('label') ?? '').trim()
-    const url = String(form.get('url') ?? '').trim()
-    const section = String(form.get('section') ?? '').trim()
-    const description = String(form.get('description') ?? '').trim()
-    const icon = String(form.get('icon') ?? '').trim()
-
-    if (!label) return json({ error: 'Label is required' }, 400)
-
-    const validation = URLValidator.validate(url)
-    if (!validation.isValid) {
-      return json({ error: `Invalid URL: ${validation.reason}` }, 400)
-    }
-    if (icon && !ICON_NAMES.includes(icon)) {
-      return json({ error: 'Unknown icon' }, 400)
-    }
+    const fields = readFields(form)
+    if ('error' in fields) return json({ error: fields.error }, 400)
+    const { label, url, section, description, icon } = fields
 
     const last = await db
       .prepare('SELECT MAX(position) AS max FROM page_links WHERE handle = ?')
@@ -72,6 +60,29 @@ export const POST: APIRoute = async (context) => {
       .bind(id, page.handle)
       .run()
     // Nothing deleted means the id belongs to someone else.
+    if (!result.meta.changes) return json({ error: 'Unknown link' }, 404)
+    return context.redirect('/dashboard', 302)
+  }
+
+  if (action === 'update') {
+    const fields = readFields(form)
+    if ('error' in fields) return json({ error: fields.error }, 400)
+    const { label, url, section, description, icon } = fields
+    const result = await db
+      .prepare(
+        `UPDATE page_links SET label = ?, url = ?, section = ?, description = ?, icon = ?
+         WHERE id = ? AND handle = ?`
+      )
+      .bind(
+        label,
+        url,
+        section || null,
+        description || null,
+        icon || null,
+        id,
+        page.handle
+      )
+      .run()
     if (!result.meta.changes) return json({ error: 'Unknown link' }, 404)
     return context.redirect('/dashboard', 302)
   }
@@ -116,6 +127,21 @@ export const POST: APIRoute = async (context) => {
   }
 
   return json({ error: 'Unknown action' }, 400)
+}
+
+// readFields checks the button fields of the add and update forms.
+function readFields(form: FormData) {
+  const label = String(form.get('label') ?? '').trim()
+  const url = String(form.get('url') ?? '').trim()
+  const section = String(form.get('section') ?? '').trim()
+  const description = String(form.get('description') ?? '').trim()
+  const icon = String(form.get('icon') ?? '').trim()
+
+  if (!label) return { error: 'Label is required' }
+  const validation = URLValidator.validate(url)
+  if (!validation.isValid) return { error: `Invalid URL: ${validation.reason}` }
+  if (icon && !ICON_NAMES.includes(icon)) return { error: 'Unknown icon' }
+  return { label, url, section, description, icon }
 }
 
 function json(body: unknown, status: number) {
