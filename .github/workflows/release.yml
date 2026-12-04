@@ -1,0 +1,26 @@
+name: release
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Tag and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          month=$(date -u +%Y.%-m)
+          n=$(gh release list --limit 100 --json tagName \
+            --jq "[.[] | select(.tagName | startswith(\"$month.\"))] | length")
+          gh release create "$month.$((n + 1))" --target "$GITHUB_SHA" --generate-notes

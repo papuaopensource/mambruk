@@ -7,11 +7,14 @@
 /r/{code}            legacy alias of /{code}, kept so old links work
 /@{handle}           bio page
 /@{handle}/{alias}   short link owned by a handle
+/avatars/{handle}/*  bio page photos from R2, cached for a year
 /api/*               JSON API
 /login               sign in, 302 to /dashboard when signed in
 /login/verify        landing page of the emailed sign-in link
 /signup              get started, 302 to /dashboard when signed in
 /dashboard           dashboard, 302 to /login without a session
+/settings            account settings, 302 to /login without a session
+/settings/email      landing page of the emailed email change link
 /app                 301 to /dashboard, kept so old links work
 /about, /contact,    text pages on src/layouts/InfoPage.astro
 /help, /privacy,
@@ -71,7 +74,47 @@ spends the token in one `UPDATE`, finds or creates the user by email, writes a
 the user to `/dashboard`. A failure goes back to the form with `?error={code}`,
 and `AuthPage.astro` words the known codes.
 
+A session rolls. `getUser` pushes a session past half of its 30 days to 30 days
+from now, never past 90 days from `created_at`, and sends the same cookie with
+the new `Max-Age` through `context.cookies`. The rule is `renewedExpiry` in
+`session.js`. A component renders after the headers went out, so `SiteHeader`
+calls `getUser` with `renew: false`.
+
 Ownership lives in `pages.user_id`. Every write under a handle checks it.
+
+## Account Settings
+
+`/settings` posts each form to its own route in `/api/account/`, which reads
+the user from the session and comes back with `?done=` or `?error=`. The page
+and `AuthPage.astro` word the error codes from `FORM_ERRORS` in
+`formErrors.ts`.
+
+- **Email change.** A new address gets a link from `login_tokens` with
+  `purpose = 'email_change'` and the account in `user_id`. A sign-in link and
+  an email change link never spend for each other. An address that already has
+  an account gets `MAILS.emailInUse` instead, and the form answers the same
+  either way. The link opens `/settings/email`, whose button posts to
+  `/api/account/confirm-email`. That route works without a session, checks
+  again that the address is free, ends every other session, and sends
+  `MAILS.emailChanged` to the old address.
+- **Deletion.** The user types the account's email. `deletionStatements` in
+  `deletion.js` lists what goes, in one D1 batch: aliases, buttons and page
+  under the handle, root links, tokens, sessions, then the user. The handle
+  goes to `retired_handles`, and `api/pages.ts` refuses it from then on, so
+  links shared under `/@handle` never open someone else's page.
+- **Export.** `GET /api/account/export` downloads the account, page, buttons,
+  aliases and links as JSON.
+
+## Bio Page Photos
+
+The dashboard crops the photo to a 400×400 WebP in the browser, which drops
+EXIF, and posts it to `/api/pages/avatar`. The route checks the owner, a rate
+limit per user, at most 1 MB, and PNG, JPEG or WebP by the first bytes with
+`photoType` in `avatar.js`. The file goes to the `AVATARS` R2 bucket under a
+new path per upload, `pages.avatar_url` points to it, and the old file is
+deleted. `intent=remove` clears the photo. Deleting the account deletes the
+photo too. Paths outside `/avatars/`, such as the seeded files in `/assets`,
+never touch R2.
 
 ## Adding A Route
 

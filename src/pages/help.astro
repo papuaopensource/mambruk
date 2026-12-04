@@ -87,7 +87,8 @@ export const prerender = false
       <p>
         2 to 30 characters: lowercase letters, numbers and hyphens, starting
         with a letter or number. Some words, like <code>about</code>,
-        <code>help</code> and <code>admin</code>, are reserved.
+        <code>help</code> and <code>admin</code>, are reserved. Handles of
+        deleted accounts are retired and cannot be claimed again.
       </p>
     </Faq>
     <Faq q="Can I change my handle?">
@@ -167,12 +168,37 @@ export const prerender = false
         can ask for a new link, up to three at a time for one address.
       </p>
     </Faq>
+    <Faq q="How do I change my name or email address?">
+      <p>
+        Open <a href="/settings">Settings</a> from the dashboard. Your name
+        changes as soon as you save it. For a new email address, we send a link
+        to that address, and your email changes once you open it. The old
+        address gets a note that it changed, and you are signed out everywhere
+        else.
+      </p>
+    </Faq>
+    <Faq q="How do I sign out?">
+      <p>
+        In <a href="/settings">Settings</a>, under Sessions. There you can also
+        sign out of every other browser and device at once, for example after
+        losing a phone.
+      </p>
+    </Faq>
+    <Faq q="Can I download my data?">
+      <p>
+        Yes. Settings has a button that downloads your account, bio page,
+        buttons, aliases and links as one JSON file.
+      </p>
+    </Faq>
     <Faq q="How do I delete my account?">
       <p>
-        There is no button to delete an account in the dashboard yet. Contact us
-        through the <a href="/contact">Contact</a> page and say which account
-        you want deleted.
+        Open <a href="/settings">Settings</a>, type your email address under
+        Delete account, and confirm. This deletes your account, your bio page
+        and its buttons, your aliases and your short links at once, and they
+        stop working everywhere they were shared. It cannot be undone, so
+        download your data first if you want to keep it.
       </p>
+      <p>Your handle is retired, so nobody can claim it again, you included.</p>
     </Faq>
   </div>
 </InfoPage>

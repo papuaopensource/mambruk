@@ -14,5 +14,10 @@ binding = "RATE_LIMITER"
 id = "9a7e26a046a646aea606c49ffc6713c4"
 preview_id = "8754454a92384e2c9b3634443675bb84"
 
+# R2 for bio page photos, served at /avatars/*
+[[r2_buckets]]
+binding = "AVATARS"
+bucket_name = "mambruk"
+
 # No [env.*] blocks on purpose: environments do not inherit bindings, so a
 # [env.production] block would hide the D1 and KV bindings above.

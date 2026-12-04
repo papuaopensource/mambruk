@@ -21,6 +21,7 @@ type Page = {
   handle: string
   title: string
   tagline: string | null
+  avatar_url: string | null
   theme: string
   colors: string | null
 }
@@ -50,7 +51,7 @@ if (db) {
 
   page = await db
     .prepare(
-      'SELECT handle, title, tagline, theme, colors FROM pages WHERE user_id = ?'
+      'SELECT handle, title, tagline, avatar_url, theme, colors FROM pages WHERE user_id = ?'
     )
     .bind(user.id)
     .first<Page>()
@@ -94,15 +95,7 @@ const initial = (user.name ?? user.email).charAt(0).toUpperCase()
         {user.name ?? user.email}
       </span>
     </span>
-    <form
-      method="POST"
-      action="/api/auth/logout"
-      data-confirm="Sign out of Mambruk?"
-      data-confirm-text="You need to sign in again to manage your page and links."
-      data-confirm-label="Sign out"
-    >
-      <button class="btn btn-ghost">Sign out</button>
-    </form>
+    <a class="btn btn-ghost" href="/settings">Settings</a>
   </SiteHeader>
 
   <main class="flex-1 bg-neutral-50">

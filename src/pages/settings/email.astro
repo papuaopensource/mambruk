@@ -1,0 +1,30 @@
+---
+// Landing page of the email change link. Opening it spends nothing, so a mail
+// scanner that follows the link leaves the token for the button's POST.
+import AuthPage from '@/layouts/AuthPage.astro'
+import { isToken } from '@/utils/emailLogin.js'
+
+export const prerender = false
+
+const token = Astro.url.searchParams.get('token')
+const valid = isToken(token)
+---
+
+<AuthPage
+  title="Confirm new email - Mambruk"
+  heading={valid ? 'Confirm your new email' : 'This link does not work'}
+  intro={
+    valid
+      ? 'Press the button to sign in with this address from now on.'
+      : 'The address looks cut off. Ask for a new link in your settings and open it from the email.'
+  }
+>
+  {valid ? (
+    <form method="POST" action="/api/account/confirm-email">
+      <input type="hidden" name="token" value={token} />
+      <button class="btn btn-primary h-10 w-full">Confirm new email</button>
+    </form>
+  ) : (
+    <a class="btn btn-secondary h-10 w-full" href="/settings">Open settings</a>
+  )}
+</AuthPage>

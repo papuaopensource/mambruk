@@ -37,4 +37,17 @@
 
 - Every write under a handle checks `pages.user_id` against the session user;
   another user's handle answers 403.
+- `/api/account/*` takes the user from the session and never from the form.
+
+## Account settings
+
+- An email change finishes from a link sent to the new address, so a stolen
+  session alone cannot move the account. The old address gets a notice, and
+  every other session ends.
+- The email change form answers the same whether the new address has an
+  account. The email to that address says which case it was.
+- Emails to an address that is not confirmed yet greet no one by name, since
+  the name is free text that could carry spam.
+- Deleting an account needs the account's email typed in. The handle is
+  retired for good, so nobody can take over links already shared under it.
 - Ask before deleting rows, pages or Cloudflare resources the user made.

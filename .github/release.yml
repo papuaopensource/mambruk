@@ -1,5 +1,6 @@
 changelog:
   exclude:
     labels:
-      - 'autorelease: pending'
-      - 'autorelease: tagged'
+      - release
+    authors:
+      - dependabot
