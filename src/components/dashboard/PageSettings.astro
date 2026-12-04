@@ -367,7 +367,13 @@ const TOKEN_LABELS: Record<string, string> = {
 
     // Colour inputs fire input while dragging, change only at the end.
     form.addEventListener('input', paint)
-    frame.addEventListener('load', paint)
+    frame.addEventListener('load', () => {
+      paint()
+      // Links stay inert in the preview, so the frame never leaves the page.
+      frame.contentDocument?.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) event.preventDefault()
+      })
+    })
 
     // Some browsers restore form values on back-navigation.
     paint()
