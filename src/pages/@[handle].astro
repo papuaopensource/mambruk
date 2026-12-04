@@ -228,9 +228,80 @@ const style = themeStyle(resolveTheme(page.theme, page.colors))
     content: '> ' / '';
   }
 
+  /* Glass: frosted card and buttons over a gradient of the theme colors */
+  [data-style='glass'] {
+    background: linear-gradient(
+      160deg,
+      var(--mb-bg),
+      color-mix(in srgb, var(--mb-btn_border) 35%, var(--mb-bg))
+    );
+  }
+  [data-style='glass'] .mb-card {
+    background: color-mix(in srgb, var(--mb-surface) 60%, transparent);
+    border-color: color-mix(in srgb, var(--mb-surface) 80%, transparent);
+    backdrop-filter: blur(16px);
+  }
+  [data-style='glass'] .mb-btn {
+    background: color-mix(in srgb, var(--mb-btn_bg) 70%, transparent);
+    border-color: color-mix(in srgb, var(--mb-btn_border) 40%, transparent);
+    translate: none;
+    box-shadow: none;
+  }
+  [data-style='glass'] .mb-btn:hover {
+    background: var(--mb-btn_bg);
+  }
+
+  /* Pill: round buttons with soft shadows, no hard lines */
+  [data-style='pill'] .mb-card {
+    border-color: transparent;
+    border-radius: 2rem;
+    box-shadow: 0 20px 50px -24px
+      color-mix(in srgb, var(--mb-fg) 35%, transparent);
+  }
+  [data-style='pill'] .mb-btn {
+    border-color: transparent;
+    border-radius: 9999px;
+    box-shadow: 0 6px 18px -10px
+      color-mix(in srgb, var(--mb-fg) 45%, transparent);
+  }
+  [data-style='pill'] .mb-btn:hover {
+    box-shadow: 0 10px 24px -10px
+      color-mix(in srgb, var(--mb-fg) 55%, transparent);
+  }
+
+  /* Paper: dotted card, buttons stuck on at a slight angle */
+  [data-style='paper'] .mb-card {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--mb-fg) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+    border-radius: 0.5rem;
+  }
+  [data-style='paper'] .mb-btn {
+    border-radius: 0.25rem;
+    box-shadow: 2px 3px 0 color-mix(in srgb, var(--mb-fg) 20%, transparent);
+    rotate: -1deg;
+    translate: none;
+  }
+  [data-style='paper'] .mb-btn:nth-child(even) {
+    rotate: 1deg;
+  }
+  [data-style='paper'] .mb-btn:hover {
+    rotate: 0deg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-style='paper'] .mb-btn {
+      transition: none;
+    }
+  }
+
   [data-style='brutal'] .mb-btn:focus-visible,
   [data-style='retro'] .mb-btn:focus-visible,
-  [data-style='minimal'] .mb-btn:focus-visible {
+  [data-style='minimal'] .mb-btn:focus-visible,
+  [data-style='glass'] .mb-btn:focus-visible,
+  [data-style='pill'] .mb-btn:focus-visible,
+  [data-style='paper'] .mb-btn:focus-visible {
     outline: 2px solid var(--mb-fg);
     outline-offset: 3px;
   }

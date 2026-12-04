@@ -124,6 +124,9 @@ export const STYLES = {
   brutal: { label: 'Neubrutalism' },
   minimal: { label: 'Minimal' },
   retro: { label: 'Retro' },
+  glass: { label: 'Glass' },
+  pill: { label: 'Pill' },
+  paper: { label: 'Paper' },
 }
 
 export const STYLE_NAMES = Object.keys(STYLES)
